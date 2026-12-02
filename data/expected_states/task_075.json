@@ -1,0 +1,71 @@
+{
+  "task_id": "task_075",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "0b8ed08855826d4e6d3f67f82def7fa62b384220fdf5510f260eeb2e89af08eb",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Marco Vitiello",
+        "user_id": "mv93f8a7b2",
+        "address": "2847 South Lamar Boulevard, Austin, TX 78704",
+        "email": "marco.vitiello@gmail.com",
+        "phone_number": "512-555-0847",
+        "date_of_birth": "08/22/1993",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Marco Vitiello (ID: mv93f8a7b2)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821"
+      },
+      "output": "Tool unlocked: open_bank_account_4821\nDescription: Open a new bank account for a customer.\n\nTool: open_bank_account_4821\nDescription: Open a new bank account for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n  - account_type: string (required) - Type of account to open. Must be one of: 'checking' (personal checking), 'savings' (personal savings), 'business_checking', 'business_savings'\n  - account_class: string (required) - The full official account class name\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='open_bank_account_4821' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821",
+        "arguments": "{\"user_id\": \"mv93f8a7b2\", \"account_type\": \"checking\", \"account_class\": \"Green Fee-Free Account\"}"
+      },
+      "output": "Bank account opened successfully!\n  - Account ID: 4331e92d1f21702f\n  - User ID: mv93f8a7b2\n  - Account Type: checking\n  - Account Class: Green Fee-Free Account\n  - Status: OPEN\n  - Initial Balance: $0.00\n  - Date Opened: 11/14/2025"
+    }
+  ],
+  "changes": {
+    "accounts": {
+      "4331e92d1f21702f": {
+        "account_id": "4331e92d1f21702f",
+        "user_id": "mv93f8a7b2",
+        "account_type": "checking",
+        "account_class": "Green Fee-Free Account",
+        "current_holdings": "0.00",
+        "status": "OPEN",
+        "date_opened": "11/14/2025"
+      }
+    },
+    "agent_discoverable_tools": {
+      "0ad053d0e69ae023": {
+        "tool_name": "open_bank_account_4821",
+        "status": "CALLED"
+      }
+    },
+    "verification_history": {
+      "mv93f8a7b2_20251114_034000_EST": {
+        "name": "Marco Vitiello",
+        "user_id": "mv93f8a7b2",
+        "address": "2847 South Lamar Boulevard, Austin, TX 78704",
+        "email": "marco.vitiello@gmail.com",
+        "phone_number": "512-555-0847",
+        "date_of_birth": "08/22/1993",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

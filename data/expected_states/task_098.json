@@ -1,0 +1,63 @@
+{
+  "task_id": "task_098",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "98e6dbdd91a168384bfc614671318d82d92d5250c582cfd9da96a0b185d6116b",
+  "expected_hash": "37b9e5750cd9addc0a114ed4554131aa1f7839866559c1e3b9aa1ad87cf5542d",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Park Joon-ho",
+        "user_id": "pj94k7x3m2",
+        "address": "847 Oak Street, Apt 12, Portland, OR 97201",
+        "email": "joonho.park@gmail.com",
+        "phone_number": "503-555-8847",
+        "date_of_birth": "03/22/1994",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Park Joon-ho (ID: pj94k7x3m2)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "get_referrals_by_user",
+      "arguments": {
+        "user_id": "pj94k7x3m2"
+      },
+      "output": "Found 2 record(s) in 'referrals':\n\n1. Record ID: 6ae698e8c7bce01e\n   referral_id: 6ae698e8c7bce01e\n   referrer_id: pj94k7x3m2\n   referred_account_type: Green Fee-Free Account\n   referral_status: COMPLETE\n   date: 11/04/2025\n\n2. Record ID: fc7713e0c262e1e2\n   referral_id: fc7713e0c262e1e2\n   referrer_id: pj94k7x3m2\n   referred_account_type: Light Green Account\n   referral_status: IN_PROGRESS\n   date: 11/10/2025\n"
+    },
+    {
+      "requestor": "user",
+      "name": "submit_referral",
+      "arguments": {
+        "user_id": "pj94k7x3m2",
+        "account_type": "Blue Account"
+      },
+      "output": "Referral request submitted successfully!\n  - Referral ID: 5f230becda28c604\n  - Referrer ID: pj94k7x3m2\n  - Account Type: Blue Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account."
+    }
+  ],
+  "changes": {
+    "referrals": {
+      "5f230becda28c604": {
+        "referral_id": "5f230becda28c604",
+        "referrer_id": "pj94k7x3m2",
+        "referred_account_type": "Blue Account",
+        "referral_status": "NO_PROGRESS",
+        "date": "11/14/2025"
+      }
+    },
+    "verification_history": {
+      "pj94k7x3m2_20251114_034000_EST": {
+        "name": "Park Joon-ho",
+        "user_id": "pj94k7x3m2",
+        "address": "847 Oak Street, Apt 12, Portland, OR 97201",
+        "email": "joonho.park@gmail.com",
+        "phone_number": "503-555-8847",
+        "date_of_birth": "03/22/1994",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

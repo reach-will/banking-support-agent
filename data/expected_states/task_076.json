@@ -1,0 +1,71 @@
+{
+  "task_id": "task_076",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "4d9141304051c999d31c20cfcce6d9842bbafbcc5d5b76641ddbe84fe2543078",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Anastasia Volkov",
+        "user_id": "av96d4e7f1",
+        "address": "1847 Pacific Heights Avenue, San Francisco, CA 94115",
+        "email": "anastasia.volkov@globaltech.com",
+        "phone_number": "415-555-2983",
+        "date_of_birth": "03/14/1996",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Anastasia Volkov (ID: av96d4e7f1)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821"
+      },
+      "output": "Tool unlocked: open_bank_account_4821\nDescription: Open a new bank account for a customer.\n\nTool: open_bank_account_4821\nDescription: Open a new bank account for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n  - account_type: string (required) - Type of account to open. Must be one of: 'checking' (personal checking), 'savings' (personal savings), 'business_checking', 'business_savings'\n  - account_class: string (required) - The full official account class name\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='open_bank_account_4821' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821",
+        "arguments": "{\"user_id\": \"av96d4e7f1\", \"account_type\": \"checking\", \"account_class\": \"Purple Account\"}"
+      },
+      "output": "Bank account opened successfully!\n  - Account ID: 0516a4f7bca2d8d1\n  - User ID: av96d4e7f1\n  - Account Type: checking\n  - Account Class: Purple Account\n  - Status: OPEN\n  - Initial Balance: $0.00\n  - Date Opened: 11/14/2025"
+    }
+  ],
+  "changes": {
+    "accounts": {
+      "0516a4f7bca2d8d1": {
+        "account_id": "0516a4f7bca2d8d1",
+        "user_id": "av96d4e7f1",
+        "account_type": "checking",
+        "account_class": "Purple Account",
+        "current_holdings": "0.00",
+        "status": "OPEN",
+        "date_opened": "11/14/2025"
+      }
+    },
+    "agent_discoverable_tools": {
+      "0ad053d0e69ae023": {
+        "tool_name": "open_bank_account_4821",
+        "status": "CALLED"
+      }
+    },
+    "verification_history": {
+      "av96d4e7f1_20251114_034000_EST": {
+        "name": "Anastasia Volkov",
+        "user_id": "av96d4e7f1",
+        "address": "1847 Pacific Heights Avenue, San Francisco, CA 94115",
+        "email": "anastasia.volkov@globaltech.com",
+        "phone_number": "415-555-2983",
+        "date_of_birth": "03/14/1996",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

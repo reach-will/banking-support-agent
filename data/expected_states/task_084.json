@@ -1,0 +1,297 @@
+{
+  "task_id": "task_084",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "5f00853c232b2a4e8ef1b5a0684366d3c931886d33d6639230a9c0963d22e0b7",
+  "expected_hash": "c2c924dc84dc6923766863ee0566094f1319a8951a68213239be70952fb0f076",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Valeria Montes",
+        "user_id": "a7c2f85d91",
+        "address": "4521 Lakeview Drive, Chicago, IL 60614",
+        "email": "valeria.montes@finmail.com",
+        "phone_number": "312-555-7294",
+        "date_of_birth": "06/18/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Valeria Montes (ID: a7c2f85d91)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+      },
+      "output": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+        "arguments": "{\"user_id\": \"a7c2f85d91\"}"
+      },
+      "output": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user a7c2f85d91:\n\nBank Accounts:\nFound 2 record(s) in 'accounts':\n\n1. Record ID: chk_b8d92f4c17\n   account_id: chk_b8d92f4c17\n   user_id: a7c2f85d91\n   class: checking\n   level: Evergreen Account\n   date_opened: 03/10/2020\n   status: OPEN\n   current_holdings: 9875.00\n\n2. Record ID: chk_e5a31c7d82\n   account_id: chk_e5a31c7d82\n   user_id: a7c2f85d91\n   class: checking\n   level: Light Blue Account\n   date_opened: 09/15/2023\n   status: OPEN\n   current_holdings: 2340.00\n\n\nCredit Card Accounts:\n  No credit card accounts found."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823"
+      },
+      "output": "Tool unlocked: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\n\nTool: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\nParameters:\n  - account_id: string (required) - The checking account ID to retrieve debit cards for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_debit_cards_by_account_id_7823' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823",
+        "arguments": "{\"account_id\": \"chk_b8d92f4c17\"}"
+      },
+      "output": "[\n  {\n    \"card_id\": \"dbc_f4a72c9e55\",\n    \"account_id\": \"chk_b8d92f4c17\",\n    \"user_id\": \"a7c2f85d91\",\n    \"cardholder_name\": \"VALERIA MONTES\",\n    \"cvv\": \"521\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"03/31/2026\",\n    \"issue_reason\": \"new_account\",\n    \"card_number_last_4\": \"3847\",\n    \"date_issued\": \"03/15/2020\"\n  }\n]"
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823",
+        "arguments": "{\"account_id\": \"chk_e5a31c7d82\"}"
+      },
+      "output": "[\n  {\n    \"card_id\": \"dbc_82b5d1a6f3\",\n    \"account_id\": \"chk_e5a31c7d82\",\n    \"user_id\": \"a7c2f85d91\",\n    \"cardholder_name\": \"VALERIA MONTES\",\n    \"cvv\": \"847\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"09/30/2027\",\n    \"issue_reason\": \"new_account\",\n    \"card_number_last_4\": \"6129\",\n    \"date_issued\": \"09/20/2023\"\n  }\n]"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173"
+      },
+      "output": "Tool unlocked: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\n\nTool: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\nParameters:\n  - account_id: string (required) - The bank account ID to retrieve transactions for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_bank_account_transactions_9173' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173",
+        "arguments": "{\"account_id\": \"chk_b8d92f4c17\"}"
+      },
+      "output": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_b8d92f4c17:\nFound 4 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_f9d4c10e3d56\n   transaction_id: btxn_f9d4c10e3d56\n   account_id: chk_b8d92f4c17\n   date: 11/08/2025\n   description: WHOLE FOODS MKT #10847 CHICAGO\n   amount: -189.23\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_d7f2a98c1b34\n   transaction_id: btxn_d7f2a98c1b34\n   account_id: chk_b8d92f4c17\n   date: 11/06/2025\n   description: BELLAS BISTRO CHICAGO IL\n   amount: -47.5\n   type: debit_card_purchase\n   status: posted\n\n3. Record ID: btxn_e8c3b09d2c45\n   transaction_id: btxn_e8c3b09d2c45\n   account_id: chk_b8d92f4c17\n   date: 11/06/2025\n   description: BELLAS BISTRO CHICAGO IL\n   amount: -47.5\n   type: debit_card_purchase\n   status: posted\n\n4. Record ID: btxn_a0e5d21f4e67\n   transaction_id: btxn_a0e5d21f4e67\n   account_id: chk_b8d92f4c17\n   date: 11/01/2025\n   description: DIRECT DEPOSIT - ACCOUNTING PARTNERS LLC\n   amount: 4200.0\n   type: direct_deposit\n   status: posted\n"
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173",
+        "arguments": "{\"account_id\": \"chk_e5a31c7d82\"}"
+      },
+      "output": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_e5a31c7d82:\nFound 4 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_b1f6e32g5f78\n   transaction_id: btxn_b1f6e32g5f78\n   account_id: chk_e5a31c7d82\n   date: 11/11/2025\n   description: EVERYONEPAY*JAKE_CRYPTO247\n   amount: -275.0\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_d3h8g54i7h90\n   transaction_id: btxn_d3h8g54i7h90\n   account_id: chk_e5a31c7d82\n   date: 11/03/2025\n   description: TRANSFER FROM EVERGREEN ACCOUNT\n   amount: 500.0\n   type: transfer\n   status: posted\n\n3. Record ID: btxn_e4i9h65j8i01\n   transaction_id: btxn_e4i9h65j8i01\n   account_id: chk_e5a31c7d82\n   date: 11/02/2025\n   description: TARGET STORE #2847\n   amount: -156.34\n   type: debit_card_purchase\n   status: posted\n\n4. Record ID: btxn_c2g7f43h6g89\n   transaction_id: btxn_c2g7f43h6g89\n   account_id: chk_e5a31c7d82\n   date: 10/05/2025\n   description: TECHWORLD ELECTRONICS MIAMI FL\n   amount: -412.88\n   type: debit_card_purchase\n   status: posted\n"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_dispute_status_7483"
+      },
+      "output": "Tool unlocked: get_debit_dispute_status_7483\nDescription: Retrieve a user's debit card dispute history from the debit_card_disputes table. Returns all debit card disputes filed by the user, including dispute IDs, categories, amounts, statuses, and provisional credit information.\n\nTool: get_debit_dispute_status_7483\nDescription: Retrieve a user's debit card dispute history from the debit_card_disputes table. Returns all debit card disputes filed by the user, including dispute IDs, categories, amounts, statuses, and provisional credit information.\nParameters:\n  - user_id: string (required) - The user's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_debit_dispute_status_7483' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_dispute_status_7483",
+        "arguments": "{\"user_id\": \"a7c2f85d91\"}"
+      },
+      "output": "Debit card dispute history retrieved successfully.\n\nExecuted: get_debit_dispute_status_7483\nDebit card dispute history for user a7c2f85d91:\nFound 1 record(s) in 'debit_card_disputes':\n\n1. Record ID: dsp_5a5e134f5b86\n   dispute_id: dsp_5a5e134f5b86\n   transaction_id: btxn_e34be6244638\n   account_id: chk_e5a31c7d82\n   card_id: dbc_82b5d1a6f3\n   user_id: a7c2f85d91\n   dispute_category: goods_services_not_received\n   disputed_amount: 189.99\n   filing_date: 11/07/2025\n   status: OPEN\n   provisional_credit_issued: False\n   provisional_credit_amount: 0\n   expected_resolution_date: 12/22/2025\n"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281"
+      },
+      "output": "Tool unlocked: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\n\nTool: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\nParameters:\n  - transaction_id: string (required) - The unique identifier for the transaction being disputed\n  - account_id: string (required) - The checking account ID linked to the debit card\n  - card_id: string (required) - The debit card ID\n  - user_id: string (required) - The user's unique identifier in the system\n  - dispute_category: string (required) - Category of the dispute. Must be one of: 'unauthorized_transaction', 'atm_cash_discrepancy', 'atm_deposit_not_credited', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'recurring_charge_after_cancellation', 'card_present_fraud', 'card_not_present_fraud'\n  - transaction_date: string (required) - Date when the transaction occurred, format MM/DD/YYYY\n  - discovery_date: string (required) - Date when the user first noticed the issue, format MM/DD/YYYY\n  - disputed_amount: number (required) - The dollar amount being disputed\n  - transaction_type: string (required) - Type of transaction. Must be one of: 'pin_purchase', 'signature_purchase', 'online_purchase', 'atm_withdrawal', 'atm_deposit', 'recurring_payment', 'person_to_person'\n  - card_in_possession: boolean (required) - Whether the customer still has their physical debit card in their possession\n  - pin_compromised: string (required) - Whether the customer's PIN may have been compromised. Must be one of: 'yes_shared', 'yes_observed', 'no', 'unknown'\n  - contacted_merchant: boolean (required) - Whether the user attempted to resolve the issue with the merchant first\n  - police_report_filed: boolean (required) - Whether a police report has been filed (recommended for fraud over $500)\n  - written_statement_provided: boolean (required) - Whether the customer has provided a written statement describing what happened (required for Reg E provisional credit)\n  - provisional_credit_eligible: boolean (required) - Whether the user is eligible for provisional credit based on Debit Card Provisional Credit Guidelines\n  - customer_max_liability_amount: number (required) - The maximum dollar amount the customer could be liable for based on Regulation E reporting timing rules and the disputed amount. Use -1 for unlimited liability.\n  - card_action: string (required) - Action to take on the card. Must be one of: 'keep_active', 'freeze_pending_investigation', 'close_and_reissue'\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='file_debit_card_transaction_dispute_6281' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+        "arguments": "{\"transaction_id\": \"btxn_e8c3b09d2c45\", \"account_id\": \"chk_b8d92f4c17\", \"card_id\": \"dbc_f4a72c9e55\", \"user_id\": \"a7c2f85d91\", \"dispute_category\": \"duplicate_charge\", \"transaction_date\": \"11/06/2025\", \"discovery_date\": \"11/10/2025\", \"disputed_amount\": 47.5, \"transaction_type\": \"pin_purchase\", \"card_in_possession\": true, \"pin_compromised\": \"no\", \"contacted_merchant\": false, \"police_report_filed\": false, \"written_statement_provided\": true, \"provisional_credit_eligible\": true, \"card_action\": \"keep_active\", \"customer_max_liability_amount\": 50}"
+      },
+      "output": "Dispute ID: dsp_f0b84f2935a6\nTransaction: btxn_e8c3b09d2c45\nAccount: chk_b8d92f4c17\nCategory: Duplicate Charge\nDisputed Amount: $47.50\nCard Action: Keep Active\nProvisional Credit: ISSUED - $47.50 credited within 10 business days per Regulation E."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+        "arguments": "{\"transaction_id\": \"btxn_f9d4c10e3d56\", \"account_id\": \"chk_b8d92f4c17\", \"card_id\": \"dbc_f4a72c9e55\", \"user_id\": \"a7c2f85d91\", \"dispute_category\": \"incorrect_amount\", \"transaction_date\": \"11/08/2025\", \"discovery_date\": \"11/09/2025\", \"disputed_amount\": 100.0, \"transaction_type\": \"signature_purchase\", \"card_in_possession\": true, \"pin_compromised\": \"no\", \"contacted_merchant\": true, \"police_report_filed\": false, \"written_statement_provided\": true, \"provisional_credit_eligible\": false, \"card_action\": \"keep_active\", \"customer_max_liability_amount\": 50}"
+      },
+      "output": "Dispute ID: dsp_4c15bbe02fde\nTransaction: btxn_f9d4c10e3d56\nAccount: chk_b8d92f4c17\nCategory: Incorrect Amount\nDisputed Amount: $100.00\nCard Action: Keep Active\nProvisional Credit: Not eligible - see Debit Card Provisional Credit Guidelines for details."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+        "arguments": "{\"transaction_id\": \"btxn_c2g7f43h6g89\", \"account_id\": \"chk_e5a31c7d82\", \"card_id\": \"dbc_82b5d1a6f3\", \"user_id\": \"a7c2f85d91\", \"dispute_category\": \"card_present_fraud\", \"transaction_date\": \"10/05/2025\", \"discovery_date\": \"11/14/2025\", \"disputed_amount\": 412.88, \"transaction_type\": \"pin_purchase\", \"card_in_possession\": true, \"pin_compromised\": \"unknown\", \"contacted_merchant\": false, \"police_report_filed\": false, \"written_statement_provided\": true, \"provisional_credit_eligible\": true, \"card_action\": \"close_and_reissue\", \"customer_max_liability_amount\": 412.88}"
+      },
+      "output": "Dispute ID: dsp_fbc04e705365\nTransaction: btxn_c2g7f43h6g89\nAccount: chk_e5a31c7d82\nCategory: Card Present Fraud\nDisputed Amount: $412.88\nCard Action: Close And Reissue\nProvisional Credit: ISSUED - $412.88 credited within 10 business days per Regulation E."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_debit_card_4721"
+      },
+      "output": "Tool unlocked: close_debit_card_4721\nDescription: Close or cancel a debit card permanently.\n\nTool: close_debit_card_4721\nDescription: Close or cancel a debit card permanently.\nParameters:\n  - card_id: string (required) - The debit card ID to close\n  - reason: string (required) - Reason for closing: lost, stolen, fraud_suspected, damaged, no_longer_needed, or account_closing\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='close_debit_card_4721' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_debit_card_4721",
+        "arguments": "{\"card_id\": \"dbc_82b5d1a6f3\", \"reason\": \"fraud_suspected\"}"
+      },
+      "output": "Debit Card Closed Successfully\nCard ID: dbc_82b5d1a6f3\nPrevious Status: ACTIVE\nNew Status: CLOSED\nClosure Reason: Fraud Suspected\nClosure Date: 11/14/2025\n\nIMPORTANT: This card has been immediately deactivated for security.\nAny pending transactions may still be processed.\nPlease advise the customer to review recent transactions and file disputes for any unauthorized charges.\nAlso recommend changing their online banking password.\n\nNote: This card cannot be reactivated. If the customer needs a new card, they can order one through the standard ordering process.\nAny recurring payments linked to this card will need to be updated with new payment information."
+    }
+  ],
+  "changes": {
+    "agent_discoverable_tools": {
+      "476b001bf604b41d": {
+        "tool_name": "get_debit_dispute_status_7483",
+        "status": "CALLED"
+      },
+      "5cc3dc7da5678b1d": {
+        "tool_name": "get_bank_account_transactions_9173",
+        "status": "CALLED"
+      },
+      "63560e8d09d99795": {
+        "tool_name": "close_debit_card_4721",
+        "status": "CALLED"
+      },
+      "70b98bfc273f9524": {
+        "tool_name": "get_all_user_accounts_by_user_id_3847",
+        "status": "CALLED"
+      },
+      "83a20845ca40a85e": {
+        "tool_name": "get_debit_cards_by_account_id_7823",
+        "status": "CALLED"
+      },
+      "db2cecf4fb06ddb7": {
+        "tool_name": "file_debit_card_transaction_dispute_6281",
+        "status": "CALLED"
+      }
+    },
+    "debit_card_disputes": {
+      "dsp_4c15bbe02fde": {
+        "dispute_id": "dsp_4c15bbe02fde",
+        "transaction_id": "btxn_f9d4c10e3d56",
+        "account_id": "chk_b8d92f4c17",
+        "card_id": "dbc_f4a72c9e55",
+        "user_id": "a7c2f85d91",
+        "dispute_category": "incorrect_amount",
+        "transaction_date": "11/08/2025",
+        "discovery_date": "11/09/2025",
+        "disputed_amount": 100.0,
+        "transaction_type": "signature_purchase",
+        "card_in_possession": true,
+        "pin_compromised": "no",
+        "contacted_merchant": true,
+        "police_report_filed": false,
+        "written_statement_provided": true,
+        "provisional_credit_eligible": false,
+        "provisional_credit_issued": false,
+        "provisional_credit_amount": null,
+        "customer_max_liability_amount": 50.0,
+        "card_action": "keep_active",
+        "is_fraud_category": false,
+        "pin_shared_voluntarily": false,
+        "submitted_at": "11/14/2025",
+        "status": "OPEN"
+      },
+      "dsp_f0b84f2935a6": {
+        "dispute_id": "dsp_f0b84f2935a6",
+        "transaction_id": "btxn_e8c3b09d2c45",
+        "account_id": "chk_b8d92f4c17",
+        "card_id": "dbc_f4a72c9e55",
+        "user_id": "a7c2f85d91",
+        "dispute_category": "duplicate_charge",
+        "transaction_date": "11/06/2025",
+        "discovery_date": "11/10/2025",
+        "disputed_amount": 47.5,
+        "transaction_type": "pin_purchase",
+        "card_in_possession": true,
+        "pin_compromised": "no",
+        "contacted_merchant": false,
+        "police_report_filed": false,
+        "written_statement_provided": true,
+        "provisional_credit_eligible": true,
+        "provisional_credit_issued": true,
+        "provisional_credit_amount": 47.5,
+        "customer_max_liability_amount": 50.0,
+        "card_action": "keep_active",
+        "is_fraud_category": false,
+        "pin_shared_voluntarily": false,
+        "submitted_at": "11/14/2025",
+        "status": "OPEN"
+      },
+      "dsp_fbc04e705365": {
+        "dispute_id": "dsp_fbc04e705365",
+        "transaction_id": "btxn_c2g7f43h6g89",
+        "account_id": "chk_e5a31c7d82",
+        "card_id": "dbc_82b5d1a6f3",
+        "user_id": "a7c2f85d91",
+        "dispute_category": "card_present_fraud",
+        "transaction_date": "10/05/2025",
+        "discovery_date": "11/14/2025",
+        "disputed_amount": 412.88,
+        "transaction_type": "pin_purchase",
+        "card_in_possession": true,
+        "pin_compromised": "unknown",
+        "contacted_merchant": false,
+        "police_report_filed": false,
+        "written_statement_provided": true,
+        "provisional_credit_eligible": true,
+        "provisional_credit_issued": true,
+        "provisional_credit_amount": 412.88,
+        "customer_max_liability_amount": 412.88,
+        "card_action": "close_and_reissue",
+        "is_fraud_category": true,
+        "pin_shared_voluntarily": false,
+        "submitted_at": "11/14/2025",
+        "status": "OPEN"
+      }
+    },
+    "debit_cards": {
+      "dbc_82b5d1a6f3": {
+        "card_id": "dbc_82b5d1a6f3",
+        "account_id": "chk_e5a31c7d82",
+        "user_id": "a7c2f85d91",
+        "cardholder_name": "VALERIA MONTES",
+        "last_4_digits": "6129",
+        "cvv": "847",
+        "status": "CLOSED",
+        "issue_date": "09/20/2023",
+        "expiration_date": "09/30/2027",
+        "issue_reason": "new_account",
+        "closed_date": "11/14/2025",
+        "closure_reason": "fraud_suspected"
+      }
+    },
+    "verification_history": {
+      "a7c2f85d91_20251114_034000_EST": {
+        "name": "Valeria Montes",
+        "user_id": "a7c2f85d91",
+        "address": "4521 Lakeview Drive, Chicago, IL 60614",
+        "email": "valeria.montes@finmail.com",
+        "phone_number": "312-555-7294",
+        "date_of_birth": "06/18/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

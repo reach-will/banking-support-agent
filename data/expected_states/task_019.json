@@ -1,0 +1,155 @@
+{
+  "task_id": "task_019",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "063b8d0ec77a8672338715d1f6b626c6c7b4e43aedf7a1e388422a68f8c1a30d",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Priya Sharma",
+        "user_id": "af0581dcbf",
+        "address": "562 Riverside Drive, Chicago, IL 60611",
+        "email": "sparkle_queen_99@yahoo.com",
+        "phone_number": "312-555-0481",
+        "date_of_birth": "11/03/1990",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Priya Sharma (ID: af0581dcbf)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589"
+      },
+      "output": "Tool given to user: submit_cash_back_dispute_0589\nDescription: Submit a cash back dispute for a specific transaction.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='submit_cash_back_dispute_0589' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"af0581dcbf\", \"transaction_id\": \"txn_f093f96e2001\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"af0581dcbf\",\n  \"transaction_id\": \"txn_f093f96e2001\"\n}\nDispute ID: dsp_77c932dddf8c\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"af0581dcbf\", \"transaction_id\": \"txn_580773a8649e\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"af0581dcbf\",\n  \"transaction_id\": \"txn_580773a8649e\"\n}\nDispute ID: dsp_5c98ae482afc\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"af0581dcbf\", \"transaction_id\": \"txn_d398545ca1a2\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"af0581dcbf\",\n  \"transaction_id\": \"txn_d398545ca1a2\"\n}\nDispute ID: dsp_44df881285ad\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"af0581dcbf\", \"transaction_id\": \"txn_37b5b8e67a5e\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"af0581dcbf\",\n  \"transaction_id\": \"txn_37b5b8e67a5e\"\n}\nDispute ID: dsp_bfc6c9653ade\nStatus: SUBMITTED - Your dispute has been queued for review."
+    }
+  ],
+  "changes": {
+    "cash_back_disputes": {
+      "dsp_44df881285ad": {
+        "dispute_id": "dsp_44df881285ad",
+        "user_id": "af0581dcbf",
+        "transaction_id": "txn_d398545ca1a2",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_5c98ae482afc": {
+        "dispute_id": "dsp_5c98ae482afc",
+        "user_id": "af0581dcbf",
+        "transaction_id": "txn_580773a8649e",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_77c932dddf8c": {
+        "dispute_id": "dsp_77c932dddf8c",
+        "user_id": "af0581dcbf",
+        "transaction_id": "txn_f093f96e2001",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_bfc6c9653ade": {
+        "dispute_id": "dsp_bfc6c9653ade",
+        "user_id": "af0581dcbf",
+        "transaction_id": "txn_37b5b8e67a5e",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "8a11d6c18c4a3bc0": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "af0581dcbf",
+          "transaction_id": "txn_d398545ca1a2"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "903791c21562f28f": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "af0581dcbf",
+          "transaction_id": "txn_580773a8649e"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "a8724aa39c447e6a": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "af0581dcbf",
+          "transaction_id": "txn_f093f96e2001"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "da0ae1b2ae015ad5": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "af0581dcbf",
+          "transaction_id": "txn_37b5b8e67a5e"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "0fb58bf3b3e90841": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "af0581dcbf_20251114_034000_EST": {
+        "name": "Priya Sharma",
+        "user_id": "af0581dcbf",
+        "address": "562 Riverside Drive, Chicago, IL 60611",
+        "email": "sparkle_queen_99@yahoo.com",
+        "phone_number": "312-555-0481",
+        "date_of_birth": "11/03/1990",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

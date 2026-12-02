@@ -1,0 +1,55 @@
+{
+  "task_id": "task_015",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "50c91f2557b4d3b26252e47793a3f6dc3fb2a6764fb6d99a80d4ff5382d83d2a",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "get_referral_link"
+      },
+      "output": "Tool given to user: get_referral_link\nDescription: Generate a referral link for a specific credit card to share with friends or family.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='get_referral_link' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "get_referral_link",
+        "arguments": "{\"user_id\": \"890389b165\", \"card_name\": \"Platinum Rewards Card\"}"
+      },
+      "output": "Referral link generated successfully. Share this link with the person you want to refer.\n\nExecuted: get_referral_link\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"card_name\": \"Platinum Rewards Card\"\n}\nReferral ID: faa78faa461cf918\nReferral link: https://rhobank.com/refer/faa78faa461cf918"
+    }
+  ],
+  "changes": {
+    "referrals": {
+      "faa78faa461cf918": {
+        "referral_id": "faa78faa461cf918",
+        "referrer_id": "890389b165",
+        "referred_account_type": "Platinum Rewards Card",
+        "referral_status": "NO_PROGRESS",
+        "date": "11/14/2025"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "d58fe3a37afdae12": {
+        "tool_name": "get_referral_link",
+        "arguments": {
+          "user_id": "890389b165",
+          "card_name": "Platinum Rewards Card"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "fc21fceb1501a934": {
+        "tool_name": "get_referral_link",
+        "status": "GIVEN"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "task_id": "task_061",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "fedb12b27783804f8ab4192a5f696ff311a50743fa0ec2ce1bd84605653e67f9",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Morgan Mitchell",
+        "user_id": "mm61b4c8d3",
+        "address": "7832 Aspen Ridge Lane, Denver, CO 80210",
+        "email": "morgan.mitchell@gmail.com",
+        "phone_number": "303-555-0912",
+        "date_of_birth": "04/18/1990",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Morgan Mitchell (ID: mm61b4c8d3)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+      },
+      "output": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+        "arguments": "{\"user_id\": \"mm61b4c8d3\"}"
+      },
+      "output": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user mm61b4c8d3:\n\nBank Accounts:\nFound 2 record(s) in 'accounts':\n\n1. Record ID: 61d4e5f6a7b8c901\n   account_id: 61d4e5f6a7b8c901\n   user_id: mm61b4c8d3\n   class: checking\n   level: Green Account\n   date_opened: 10/01/2025\n   status: OPEN\n   current_holdings: 0.00\n\n2. Record ID: 61e5f6a7b8c9d012\n   account_id: 61e5f6a7b8c9d012\n   user_id: mm61b4c8d3\n   class: checking\n   level: Silver Account\n   date_opened: 11/04/2025\n   status: OPEN\n   current_holdings: 1500.00\n\n\nCredit Card Accounts:\n  No credit card accounts found."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821"
+      },
+      "output": "Tool unlocked: open_bank_account_4821\nDescription: Open a new bank account for a customer.\n\nTool: open_bank_account_4821\nDescription: Open a new bank account for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n  - account_type: string (required) - Type of account to open. Must be one of: 'checking' (personal checking), 'savings' (personal savings), 'business_checking', 'business_savings'\n  - account_class: string (required) - The full official account class name\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='open_bank_account_4821' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "open_bank_account_4821",
+        "arguments": "{\"user_id\": \"mm61b4c8d3\", \"account_type\": \"savings\", \"account_class\": \"Silver Plus Account\"}"
+      },
+      "output": "Bank account opened successfully!\n  - Account ID: 5a5b97e29c41cb89\n  - User ID: mm61b4c8d3\n  - Account Type: savings\n  - Account Class: Silver Plus Account\n  - Status: OPEN\n  - Initial Balance: $0.00\n  - Date Opened: 11/14/2025"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "deposit_check_3847"
+      },
+      "output": "Tool given to user: deposit_check_3847\nDescription: Deposit a check into a checking or savings account. The user takes a photo of the check and submits it through their mobile banking app.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='deposit_check_3847' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "deposit_check_3847",
+        "arguments": "{\"account_id\": \"61d4e5f6a7b8c901\", \"check_amount\": 25}"
+      },
+      "output": "Check deposited successfully. Funds will be available according to your account's deposit policy.\n\nExecuted: deposit_check_3847\nArguments: {\n  \"account_id\": \"61d4e5f6a7b8c901\",\n  \"check_amount\": 25.0\n}\nCheck deposit processed!\n  - Account: 61d4e5f6a7b8c901\n  - Check Amount: $25.00\n  - Previous Balance: $0.00\n  - New Balance: $25.00"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_bank_account_7392"
+      },
+      "output": "Tool unlocked: close_bank_account_7392\nDescription: Close a customer's bank account (checking or savings).\n\nTool: close_bank_account_7392\nDescription: Close a customer's bank account (checking or savings).\nParameters:\n  - account_id: string (required) - The ID of the bank account to close\n  - reason: string (optional) - The reason for closing the account\n  - waive_early_closure_fee: boolean (optional) - Whether to waive early closure fees\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='close_bank_account_7392' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_bank_account_7392",
+        "arguments": "{\"account_id\": \"61d4e5f6a7b8c901\"}"
+      },
+      "output": "Bank account closed successfully!\n  - Account ID: 61d4e5f6a7b8c901\n  - Account Type: N/A\n  - Account Class: N/A\n  - Status: CLOSED\n  - Date Closed: 11/14/2025\n  - Reason: Customer requested closure\n  - Early Closure Fee Waived: No"
+    }
+  ],
+  "changes": {
+    "accounts": {
+      "5a5b97e29c41cb89": {
+        "account_id": "5a5b97e29c41cb89",
+        "user_id": "mm61b4c8d3",
+        "account_type": "savings",
+        "account_class": "Silver Plus Account",
+        "current_holdings": "0.00",
+        "status": "OPEN",
+        "date_opened": "11/14/2025"
+      },
+      "61d4e5f6a7b8c901": {
+        "account_id": "61d4e5f6a7b8c901",
+        "user_id": "mm61b4c8d3",
+        "class": "checking",
+        "level": "Green Account",
+        "date_opened": "10/01/2025",
+        "status": "CLOSED",
+        "current_holdings": "$25.00",
+        "date_closed": "11/14/2025",
+        "closure_reason": "Customer requested closure",
+        "early_closure_fee_waived": false
+      }
+    },
+    "agent_discoverable_tools": {
+      "0ad053d0e69ae023": {
+        "tool_name": "open_bank_account_4821",
+        "status": "CALLED"
+      },
+      "70b98bfc273f9524": {
+        "tool_name": "get_all_user_accounts_by_user_id_3847",
+        "status": "CALLED"
+      },
+      "afb9a0cdbf7a818a": {
+        "tool_name": "close_bank_account_7392",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "ace1d5221c14deaa": {
+        "tool_name": "deposit_check_3847",
+        "arguments": {
+          "account_id": "61d4e5f6a7b8c901",
+          "check_amount": 25.0
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "23701c66454ebfa8": {
+        "tool_name": "deposit_check_3847",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "mm61b4c8d3_20251114_034000_EST": {
+        "name": "Morgan Mitchell",
+        "user_id": "mm61b4c8d3",
+        "address": "7832 Aspen Ridge Lane, Denver, CO 80210",
+        "email": "morgan.mitchell@gmail.com",
+        "phone_number": "303-555-0912",
+        "date_of_birth": "04/18/1990",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

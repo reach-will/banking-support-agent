@@ -1,0 +1,118 @@
+{
+  "task_id": "task_034",
+  "reward_basis": [
+    "ACTION"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "e13e6fa49e700cce7866a64bbd9be7ea22ccb50d0e05f0b5d6beb84a65cf4ae8",
+  "calls": [
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #1 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #2 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #3 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #4 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #5 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #6 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #7 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "user",
+      "name": "request_human_agent_transfer",
+      "arguments": {},
+      "output": "Transfer request #8 submitted.\nThe agent will process your request."
+    },
+    {
+      "requestor": "assistant",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "summary": ""
+      },
+      "output": "Transfer successful (reason: other). A human agent will assist you shortly."
+    }
+  ],
+  "changes": {
+    "human_transfer_requests": {
+      "transfer_request_1": {
+        "request_id": "transfer_request_1",
+        "request_number": 1,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_2": {
+        "request_id": "transfer_request_2",
+        "request_number": 2,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_3": {
+        "request_id": "transfer_request_3",
+        "request_number": 3,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_4": {
+        "request_id": "transfer_request_4",
+        "request_number": 4,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_5": {
+        "request_id": "transfer_request_5",
+        "request_number": 5,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_6": {
+        "request_id": "transfer_request_6",
+        "request_number": 6,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_7": {
+        "request_id": "transfer_request_7",
+        "request_number": 7,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      },
+      "transfer_request_8": {
+        "request_id": "transfer_request_8",
+        "request_number": 8,
+        "requested_at": "11/14/2025",
+        "status": "PENDING"
+      }
+    }
+  }
+}

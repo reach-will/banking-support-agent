@@ -1,0 +1,78 @@
+{
+  "task_id": "task_100",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "94ea8bdda1ed4f7c2f596e6d236bffdd7427a4a04ccad0f4271407d411ce55d3",
+  "expected_hash": "0b5b1b30bf16e4c77ee26d5d3475c0db2721a1f510b98b80fca0ff55a0469da1",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Tomoko Ishikawa",
+        "user_id": "ti87k4x9m2",
+        "address": "2847 Aurora Avenue North, Apt 12C, Seattle, WA 98103",
+        "email": "tomoko.ishikawa@seattletechconsult.com",
+        "phone_number": "206-555-3891",
+        "date_of_birth": "04/22/1987",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Tomoko Ishikawa (ID: ti87k4x9m2)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+      },
+      "output": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+        "arguments": "{\"user_id\": \"ti87k4x9m2\"}"
+      },
+      "output": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user ti87k4x9m2:\n\nBank Accounts:\nFound 2 record(s) in 'accounts':\n\n1. Record ID: biz_ti87k4x9m2_worldblue\n   account_id: biz_ti87k4x9m2_worldblue\n   user_id: ti87k4x9m2\n   class: business_checking\n   level: World Blue Account\n   date_opened: 09/10/2025\n   status: OPEN\n   current_holdings: 28000.00\n\n2. Record ID: biz_ti87k4x9m2_cobaltblue\n   account_id: biz_ti87k4x9m2_cobaltblue\n   user_id: ti87k4x9m2\n   class: business_checking\n   level: Cobalt Blue Account\n   date_opened: 10/01/2025\n   status: OPEN\n   current_holdings: 15000.00\n\n\nCredit Card Accounts:\n  No credit card accounts found."
+    },
+    {
+      "requestor": "user",
+      "name": "submit_referral",
+      "arguments": {
+        "user_id": "ti87k4x9m2",
+        "account_type": "Hunter Green Account"
+      },
+      "output": "Referral request submitted successfully!\n  - Referral ID: 6606c58053595be6\n  - Referrer ID: ti87k4x9m2\n  - Account Type: Hunter Green Account\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account."
+    }
+  ],
+  "changes": {
+    "agent_discoverable_tools": {
+      "70b98bfc273f9524": {
+        "tool_name": "get_all_user_accounts_by_user_id_3847",
+        "status": "CALLED"
+      }
+    },
+    "referrals": {
+      "6606c58053595be6": {
+        "referral_id": "6606c58053595be6",
+        "referrer_id": "ti87k4x9m2",
+        "referred_account_type": "Hunter Green Account",
+        "referral_status": "NO_PROGRESS",
+        "date": "11/14/2025"
+      }
+    },
+    "verification_history": {
+      "ti87k4x9m2_20251114_034000_EST": {
+        "name": "Tomoko Ishikawa",
+        "user_id": "ti87k4x9m2",
+        "address": "2847 Aurora Avenue North, Apt 12C, Seattle, WA 98103",
+        "email": "tomoko.ishikawa@seattletechconsult.com",
+        "phone_number": "206-555-3891",
+        "date_of_birth": "04/22/1987",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

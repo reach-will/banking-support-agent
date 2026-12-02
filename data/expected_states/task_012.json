@@ -1,0 +1,20 @@
+{
+  "task_id": "task_012",
+  "reward_basis": [
+    "ACTION"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "reason": "kb_search_unsuccessful_customer_requests_transfer",
+        "summary": "Customer is asking about how to set up a travel notification for their Platinum Rewards Card before traveling to Japan. I was unable to find information about this process in the knowledge base."
+      },
+      "output": "Transfer successful (reason: kb_search_unsuccessful_customer_requests_transfer). A human agent will assist you shortly."
+    }
+  ],
+  "changes": {}
+}

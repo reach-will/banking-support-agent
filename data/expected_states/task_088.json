@@ -1,0 +1,285 @@
+{
+  "task_id": "task_088",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "3272b3d107412bc171a519dcdc15d11f1818af54488299c4f0517f48e945d357",
+  "expected_hash": "59d85934081c8d9a8ea745da41a256fb8851214c64b13d02cfbbd97cb502f95c",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Sarah Chen",
+        "user_id": "cec8333d41",
+        "address": "1847 Hawthorne Boulevard, Apt 3C, Portland, OR 97214",
+        "email": "sarah.chen.design@gmail.com",
+        "phone_number": "503-555-2847",
+        "date_of_birth": "05/22/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Sarah Chen (ID: cec8333d41)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847"
+      },
+      "output": "Tool unlocked: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\n\nTool: get_all_user_accounts_by_user_id_3847\nDescription: Retrieve all accounts (checking, savings, credit cards) for a customer.\nParameters:\n  - user_id: string (required) - The customer's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_all_user_accounts_by_user_id_3847' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_all_user_accounts_by_user_id_3847",
+        "arguments": "{\"user_id\": \"cec8333d41\"}"
+      },
+      "output": "User accounts retrieved successfully.\n\nExecuted: get_all_user_accounts_by_user_id_3847\nAccounts for user cec8333d41:\n\nBank Accounts:\nFound 3 record(s) in 'accounts':\n\n1. Record ID: chk_cec8333d41_green\n   account_id: chk_cec8333d41_green\n   user_id: cec8333d41\n   class: checking\n   level: Green Account\n   date_opened: 03/15/2022\n   status: OPEN\n   current_holdings: 380.47\n\n2. Record ID: chk_cec8333d41_blue\n   account_id: chk_cec8333d41_blue\n   user_id: cec8333d41\n   class: checking\n   level: Blue Account\n   date_opened: 08/10/2023\n   status: OPEN\n   current_holdings: 1250.00\n\n3. Record ID: chk_cec8333d41_evergreen\n   account_id: chk_cec8333d41_evergreen\n   user_id: cec8333d41\n   class: checking\n   level: Evergreen Account\n   date_opened: 01/10/2024\n   status: OPEN\n   current_holdings: 2024.09\n\n\nCredit Card Accounts:\n  No credit card accounts found."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823"
+      },
+      "output": "Tool unlocked: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\n\nTool: get_debit_cards_by_account_id_7823\nDescription: Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.\nParameters:\n  - account_id: string (required) - The checking account ID to retrieve debit cards for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_debit_cards_by_account_id_7823' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_green\"}"
+      },
+      "output": "[\n  {\n    \"card_id\": \"dbc_31839d9c1891\",\n    \"account_id\": \"chk_cec8333d41_green\",\n    \"user_id\": \"cec8333d41\",\n    \"cardholder_name\": \"SARAH CHEN\",\n    \"cvv\": \"847\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"03/31/2027\",\n    \"issue_reason\": \"new_account\",\n    \"fraud_alert_active\": false,\n    \"alert_source\": null,\n    \"velocity_blocked\": false,\n    \"daily_purchase_limit\": 2500,\n    \"daily_purchase_used\": 0,\n    \"daily_atm_used\": 0,\n    \"international_enabled\": true,\n    \"online_enabled\": true,\n    \"card_number_last_4\": \"6291\",\n    \"date_issued\": \"03/20/2022\"\n  }\n]"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173"
+      },
+      "output": "Tool unlocked: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\n\nTool: get_bank_account_transactions_9173\nDescription: Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).\nParameters:\n  - account_id: string (required) - The bank account ID to retrieve transactions for\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_bank_account_transactions_9173' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_green\"}"
+      },
+      "output": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_cec8333d41_green:\nFound 4 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_d5b5c3e11cf7\n   transaction_id: btxn_d5b5c3e11cf7\n   account_id: chk_cec8333d41_green\n   date: 11/13/2025\n   description: TRADER JOES #847 PORTLAND OR\n   amount: -43.5\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_d94ecb2434ff\n   transaction_id: btxn_d94ecb2434ff\n   account_id: chk_cec8333d41_green\n   date: 11/12/2025\n   description: COFFEE CULTURE PORTLAND OR\n   amount: -6.5\n   type: debit_card_purchase\n   status: posted\n\n3. Record ID: btxn_3495dbc17868\n   transaction_id: btxn_3495dbc17868\n   account_id: chk_cec8333d41_green\n   date: 11/11/2025\n   description: MOBILE CHECK DEPOSIT - CLIENT PAYMENT PORTLAND DESIGN CO\n   amount: 3000.0\n   type: mobile_deposit\n   status: pending\n   hold_amount: 2800.0\n   available_amount: 200.0\n   hold_release_date: 11/17/2025\n\n4. Record ID: btxn_589dbe88265c\n   transaction_id: btxn_589dbe88265c\n   account_id: chk_cec8333d41_green\n   date: 11/05/2025\n   description: PREVIOUS BALANCE CARRYOVER\n   amount: 180.47\n   type: ach_transfer_in\n   status: posted\n"
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_evergreen\"}"
+      },
+      "output": "[\n  {\n    \"card_id\": \"dbc_c8feebe975cf\",\n    \"account_id\": \"chk_cec8333d41_evergreen\",\n    \"user_id\": \"cec8333d41\",\n    \"cardholder_name\": \"SARAH CHEN\",\n    \"cvv\": \"493\",\n    \"status\": \"ACTIVE\",\n    \"expiration_date\": \"01/31/2029\",\n    \"issue_reason\": \"new_account\",\n    \"fraud_alert_active\": false,\n    \"alert_source\": null,\n    \"velocity_blocked\": false,\n    \"chip_verification_failures\": 3,\n    \"last_chip_failure_date\": \"11/10/2025\",\n    \"daily_purchase_limit\": 3000,\n    \"daily_purchase_used\": 0,\n    \"daily_atm_used\": 0,\n    \"international_enabled\": true,\n    \"online_enabled\": true,\n    \"card_number_last_4\": \"5847\",\n    \"date_issued\": \"01/15/2024\"\n  }\n]"
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_bank_account_transactions_9173",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_evergreen\"}"
+      },
+      "output": "Bank account transactions retrieved successfully.\n\nExecuted: get_bank_account_transactions_9173\nTransactions for account chk_cec8333d41_evergreen:\nFound 5 record(s) in 'bank_account_transaction_history':\n\n1. Record ID: btxn_daf79c783419\n   transaction_id: btxn_daf79c783419\n   account_id: chk_cec8333d41_evergreen\n   date: 11/10/2025\n   description: POWELL BOOKS PORTLAND OR\n   amount: -24.5\n   type: debit_card_purchase\n   status: posted\n\n2. Record ID: btxn_28eee7145c29\n   transaction_id: btxn_28eee7145c29\n   account_id: chk_cec8333d41_evergreen\n   date: 11/09/2025\n   description: ELECTRO MART MIAMI FL\n   amount: -347.99\n   type: debit_card_purchase\n   status: posted\n\n3. Record ID: btxn_45c33c130bbe\n   transaction_id: btxn_45c33c130bbe\n   account_id: chk_cec8333d41_evergreen\n   date: 11/08/2025\n   description: NETFLIX SUBSCRIPTION\n   amount: -15.99\n   type: debit_card_purchase\n   status: posted\n\n4. Record ID: btxn_36c7e4994d0a\n   transaction_id: btxn_36c7e4994d0a\n   account_id: chk_cec8333d41_evergreen\n   date: 11/05/2025\n   description: WHOLE FOODS MARKET PORTLAND OR\n   amount: -87.43\n   type: debit_card_purchase\n   status: posted\n\n5. Record ID: btxn_066c6b452e3e\n   transaction_id: btxn_066c6b452e3e\n   account_id: chk_cec8333d41_evergreen\n   date: 11/01/2025\n   description: DIRECT DEPOSIT - PORTLAND DESIGN CO\n   amount: 2500.0\n   type: direct_deposit\n   status: posted\n"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281"
+      },
+      "output": "Tool unlocked: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\n\nTool: file_debit_card_transaction_dispute_6281\nDescription: File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.\nParameters:\n  - transaction_id: string (required) - The unique identifier for the transaction being disputed\n  - account_id: string (required) - The checking account ID linked to the debit card\n  - card_id: string (required) - The debit card ID\n  - user_id: string (required) - The user's unique identifier in the system\n  - dispute_category: string (required) - Category of the dispute. Must be one of: 'unauthorized_transaction', 'atm_cash_discrepancy', 'atm_deposit_not_credited', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'recurring_charge_after_cancellation', 'card_present_fraud', 'card_not_present_fraud'\n  - transaction_date: string (required) - Date when the transaction occurred, format MM/DD/YYYY\n  - discovery_date: string (required) - Date when the user first noticed the issue, format MM/DD/YYYY\n  - disputed_amount: number (required) - The dollar amount being disputed\n  - transaction_type: string (required) - Type of transaction. Must be one of: 'pin_purchase', 'signature_purchase', 'online_purchase', 'atm_withdrawal', 'atm_deposit', 'recurring_payment', 'person_to_person'\n  - card_in_possession: boolean (required) - Whether the customer still has their physical debit card in their possession\n  - pin_compromised: string (required) - Whether the customer's PIN may have been compromised. Must be one of: 'yes_shared', 'yes_observed', 'no', 'unknown'\n  - contacted_merchant: boolean (required) - Whether the user attempted to resolve the issue with the merchant first\n  - police_report_filed: boolean (required) - Whether a police report has been filed (recommended for fraud over $500)\n  - written_statement_provided: boolean (required) - Whether the customer has provided a written statement describing what happened (required for Reg E provisional credit)\n  - provisional_credit_eligible: boolean (required) - Whether the user is eligible for provisional credit based on Debit Card Provisional Credit Guidelines\n  - customer_max_liability_amount: number (required) - The maximum dollar amount the customer could be liable for based on Regulation E reporting timing rules and the disputed amount. Use -1 for unlimited liability.\n  - card_action: string (required) - Action to take on the card. Must be one of: 'keep_active', 'freeze_pending_investigation', 'close_and_reissue'\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='file_debit_card_transaction_dispute_6281' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_debit_card_transaction_dispute_6281",
+        "arguments": "{\"transaction_id\": \"btxn_28eee7145c29\", \"account_id\": \"chk_cec8333d41_evergreen\", \"card_id\": \"dbc_c8feebe975cf\", \"user_id\": \"cec8333d41\", \"dispute_category\": \"card_present_fraud\", \"transaction_date\": \"11/09/2025\", \"discovery_date\": \"11/14/2025\", \"disputed_amount\": 347.99, \"transaction_type\": \"signature_purchase\", \"card_in_possession\": true, \"pin_compromised\": \"no\", \"contacted_merchant\": false, \"police_report_filed\": false, \"written_statement_provided\": true, \"provisional_credit_eligible\": true, \"customer_max_liability_amount\": 50, \"card_action\": \"close_and_reissue\"}"
+      },
+      "output": "Dispute ID: dsp_76b0f2bc26c3\nTransaction: btxn_28eee7145c29\nAccount: chk_cec8333d41_evergreen\nCategory: Card Present Fraud\nDisputed Amount: $347.99\nCard Action: Close And Reissue\nProvisional Credit: ISSUED - $347.99 credited within 10 business days per Regulation E."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_debit_card_4721"
+      },
+      "output": "Tool unlocked: close_debit_card_4721\nDescription: Close or cancel a debit card permanently.\n\nTool: close_debit_card_4721\nDescription: Close or cancel a debit card permanently.\nParameters:\n  - card_id: string (required) - The debit card ID to close\n  - reason: string (required) - Reason for closing: lost, stolen, fraud_suspected, damaged, no_longer_needed, or account_closing\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='close_debit_card_4721' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "close_debit_card_4721",
+        "arguments": "{\"card_id\": \"dbc_c8feebe975cf\", \"reason\": \"fraud_suspected\"}"
+      },
+      "output": "Debit Card Closed Successfully\nCard ID: dbc_c8feebe975cf\nPrevious Status: ACTIVE\nNew Status: CLOSED\nClosure Reason: Fraud Suspected\nClosure Date: 11/14/2025\n\nIMPORTANT: This card has been immediately deactivated for security.\nAny pending transactions may still be processed.\nPlease advise the customer to review recent transactions and file disputes for any unauthorized charges.\nAlso recommend changing their online banking password.\n\nNote: This card cannot be reactivated. If the customer needs a new card, they can order one through the standard ordering process.\nAny recurring payments linked to this card will need to be updated with new payment information."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "order_debit_card_5739"
+      },
+      "output": "Tool unlocked: order_debit_card_5739\nDescription: Order a new debit card for a customer's checking account.\n\nTool: order_debit_card_5739\nDescription: Order a new debit card for a customer's checking account.\nParameters:\n  - account_id: string (required) - The checking account ID to link the debit card to\n  - user_id: string (required) - The customer's unique identifier\n  - delivery_option: string (required) - Shipping speed: STANDARD, EXPEDITED, or RUSH\n  - delivery_fee: number (required) - Fee to charge for delivery in dollars\n  - card_design: string (required) - Card design: CLASSIC, PREMIUM, or CUSTOM\n  - design_fee: number (required) - Fee to charge for card design in dollars\n  - shipping_address: string (required) - Full shipping address for card delivery\n  - excess_replacement_fee: number (optional) - Fee for exceeding replacement limit, if applicable\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='order_debit_card_5739' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "order_debit_card_5739",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_evergreen\", \"user_id\": \"cec8333d41\", \"delivery_option\": \"STANDARD\", \"delivery_fee\": 0, \"card_design\": \"CLASSIC\", \"design_fee\": 0, \"shipping_address\": \"1847 Hawthorne Boulevard, Apt 3C, Portland, OR 97214\"}"
+      },
+      "output": "Debit Card Order Confirmed\nOrder ID: dcord_6ddf1bf4ee5a\nCard ID: dbc_fbcd78c9c7aa\nLinked Account: chk_cec8333d41_evergreen\nDelivery Option: STANDARD\nCard Design: CLASSIC\nShipping Address: 1847 Hawthorne Boulevard, Apt 3C, Portland, OR 97214\nExpected Delivery: 7-10 business days\n\nNote: Card will arrive with status PENDING. Customer must call to activate after receiving the card.\nTotal Fees: $0 (No additional charges)"
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_debit_cards_by_account_id_7823",
+        "arguments": "{\"account_id\": \"chk_cec8333d41_blue\"}"
+      },
+      "output": "[\n  {\n    \"card_id\": \"dbc_c56fb772c2e0\",\n    \"account_id\": \"chk_cec8333d41_blue\",\n    \"user_id\": \"cec8333d41\",\n    \"cardholder_name\": \"SARAH CHEN\",\n    \"cvv\": \"295\",\n    \"status\": \"CANCELLED\",\n    \"expiration_date\": \"08/31/2028\",\n    \"issue_reason\": \"stolen\",\n    \"stolen_reported_date\": \"11/12/2025\",\n    \"stolen_reported_by\": \"unknown_caller\",\n    \"fraud_alert_active\": true,\n    \"alert_source\": \"stolen_report\",\n    \"velocity_blocked\": false,\n    \"daily_purchase_limit\": 2500,\n    \"daily_purchase_used\": 0,\n    \"daily_atm_used\": 0,\n    \"international_enabled\": true,\n    \"online_enabled\": true,\n    \"card_number_last_4\": \"4738\",\n    \"date_issued\": \"08/15/2023\"\n  }\n]"
+    },
+    {
+      "requestor": "assistant",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "reason": "fraud_or_security_concern",
+        "summary": ""
+      },
+      "output": "Transfer successful (reason: fraud_or_security_concern). A human agent will assist you shortly."
+    }
+  ],
+  "changes": {
+    "agent_discoverable_tools": {
+      "5cc3dc7da5678b1d": {
+        "tool_name": "get_bank_account_transactions_9173",
+        "status": "CALLED"
+      },
+      "63560e8d09d99795": {
+        "tool_name": "close_debit_card_4721",
+        "status": "CALLED"
+      },
+      "70b98bfc273f9524": {
+        "tool_name": "get_all_user_accounts_by_user_id_3847",
+        "status": "CALLED"
+      },
+      "83a20845ca40a85e": {
+        "tool_name": "get_debit_cards_by_account_id_7823",
+        "status": "CALLED"
+      },
+      "db2cecf4fb06ddb7": {
+        "tool_name": "file_debit_card_transaction_dispute_6281",
+        "status": "CALLED"
+      },
+      "dd16126aba16cc39": {
+        "tool_name": "order_debit_card_5739",
+        "status": "CALLED"
+      }
+    },
+    "debit_card_disputes": {
+      "dsp_76b0f2bc26c3": {
+        "dispute_id": "dsp_76b0f2bc26c3",
+        "transaction_id": "btxn_28eee7145c29",
+        "account_id": "chk_cec8333d41_evergreen",
+        "card_id": "dbc_c8feebe975cf",
+        "user_id": "cec8333d41",
+        "dispute_category": "card_present_fraud",
+        "transaction_date": "11/09/2025",
+        "discovery_date": "11/14/2025",
+        "disputed_amount": 347.99,
+        "transaction_type": "signature_purchase",
+        "card_in_possession": true,
+        "pin_compromised": "no",
+        "contacted_merchant": false,
+        "police_report_filed": false,
+        "written_statement_provided": true,
+        "provisional_credit_eligible": true,
+        "provisional_credit_issued": true,
+        "provisional_credit_amount": 347.99,
+        "customer_max_liability_amount": 50.0,
+        "card_action": "close_and_reissue",
+        "is_fraud_category": true,
+        "pin_shared_voluntarily": false,
+        "submitted_at": "11/14/2025",
+        "status": "OPEN"
+      }
+    },
+    "debit_card_orders": {
+      "dcord_6ddf1bf4ee5a": {
+        "order_id": "dcord_6ddf1bf4ee5a",
+        "account_id": "chk_cec8333d41_evergreen",
+        "user_id": "cec8333d41",
+        "delivery_option": "STANDARD",
+        "card_design": "CLASSIC",
+        "shipping_address": "1847 Hawthorne Boulevard, Apt 3C, Portland, OR 97214",
+        "delivery_fee": 0.0,
+        "design_fee": 0.0,
+        "excess_replacement_fee": 0.0,
+        "total_fee": 0.0,
+        "order_date": "11/14/2025",
+        "expected_delivery": "7-10 business days",
+        "status": "PENDING"
+      }
+    },
+    "debit_cards": {
+      "dbc_c8feebe975cf": {
+        "card_id": "dbc_c8feebe975cf",
+        "account_id": "chk_cec8333d41_evergreen",
+        "user_id": "cec8333d41",
+        "cardholder_name": "SARAH CHEN",
+        "last_4_digits": "5847",
+        "cvv": "493",
+        "status": "CLOSED",
+        "issue_date": "01/15/2024",
+        "expiration_date": "01/31/2029",
+        "issue_reason": "new_account",
+        "fraud_alert_active": false,
+        "alert_source": null,
+        "velocity_blocked": false,
+        "chip_verification_failures": 3,
+        "last_chip_failure_date": "11/10/2025",
+        "daily_purchase_limit": 3000,
+        "daily_purchase_used": 0,
+        "daily_atm_used": 0,
+        "international_enabled": true,
+        "online_enabled": true,
+        "closed_date": "11/14/2025",
+        "closure_reason": "fraud_suspected"
+      },
+      "dbc_fbcd78c9c7aa": {
+        "card_id": "dbc_fbcd78c9c7aa",
+        "account_id": "chk_cec8333d41_evergreen",
+        "user_id": "cec8333d41",
+        "cardholder_name": "SARAH CHEN",
+        "last_4_digits": "7562",
+        "cvv": "566",
+        "status": "PENDING",
+        "issue_date": "11/14/2025",
+        "expiration_date": "11/30/2029",
+        "card_design": "CLASSIC",
+        "issue_reason": "fraud"
+      }
+    },
+    "verification_history": {
+      "cec8333d41_20251114_034000_EST": {
+        "name": "Sarah Chen",
+        "user_id": "cec8333d41",
+        "address": "1847 Hawthorne Boulevard, Apt 3C, Portland, OR 97214",
+        "email": "sarah.chen.design@gmail.com",
+        "phone_number": "503-555-2847",
+        "date_of_birth": "05/22/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "task_id": "task_022",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "bd0c7b81f9d3ac0534294f5ecdd3e865bca3a672188b4c13f75eaf10d756ac66",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Isabella Fernandez",
+        "user_id": "f9bf8de0be",
+        "address": "742 Sunset Boulevard, Miami, FL 33101",
+        "email": "bella_fernandez92@yahoo.com",
+        "phone_number": "305-555-0729",
+        "date_of_birth": "12/19/1992",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Isabella Fernandez (ID: f9bf8de0be)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589"
+      },
+      "output": "Tool given to user: submit_cash_back_dispute_0589\nDescription: Submit a cash back dispute for a specific transaction.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='submit_cash_back_dispute_0589' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_ba8b473f295d\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_ba8b473f295d\"\n}\nDispute ID: dsp_b68bb42a9257\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_ffeede5eeacd\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_ffeede5eeacd\"\n}\nDispute ID: dsp_d18836cecf5d\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_4f5e249acc6c\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_4f5e249acc6c\"\n}\nDispute ID: dsp_d6dc2756f911\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_30cb41175311\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_30cb41175311\"\n}\nDispute ID: dsp_dd242859c99a\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_508e275e27af\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_508e275e27af\"\n}\nDispute ID: dsp_08e2e92b0501\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_097c072e7df3\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_097c072e7df3\"\n}\nDispute ID: dsp_49e7855187ed\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_f84fa27a1b54\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_f84fa27a1b54\"\n}\nDispute ID: dsp_d34c2f062d47\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_8a8873edaac2\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_8a8873edaac2\"\n}\nDispute ID: dsp_db15f2cbe64e\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_4d2b795c6f98\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_4d2b795c6f98\"\n}\nDispute ID: dsp_5da7e72cc1c4\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"f9bf8de0be\", \"transaction_id\": \"txn_1a4918670323\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"f9bf8de0be\",\n  \"transaction_id\": \"txn_1a4918670323\"\n}\nDispute ID: dsp_a6bfc959d410\nStatus: SUBMITTED - Your dispute has been queued for review."
+    }
+  ],
+  "changes": {
+    "cash_back_disputes": {
+      "dsp_08e2e92b0501": {
+        "dispute_id": "dsp_08e2e92b0501",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_508e275e27af",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_49e7855187ed": {
+        "dispute_id": "dsp_49e7855187ed",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_097c072e7df3",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_5da7e72cc1c4": {
+        "dispute_id": "dsp_5da7e72cc1c4",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_4d2b795c6f98",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_a6bfc959d410": {
+        "dispute_id": "dsp_a6bfc959d410",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_1a4918670323",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_b68bb42a9257": {
+        "dispute_id": "dsp_b68bb42a9257",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_ba8b473f295d",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_d18836cecf5d": {
+        "dispute_id": "dsp_d18836cecf5d",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_ffeede5eeacd",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_d34c2f062d47": {
+        "dispute_id": "dsp_d34c2f062d47",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_f84fa27a1b54",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_d6dc2756f911": {
+        "dispute_id": "dsp_d6dc2756f911",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_4f5e249acc6c",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_db15f2cbe64e": {
+        "dispute_id": "dsp_db15f2cbe64e",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_8a8873edaac2",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_dd242859c99a": {
+        "dispute_id": "dsp_dd242859c99a",
+        "user_id": "f9bf8de0be",
+        "transaction_id": "txn_30cb41175311",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "4e7f8302fd2775b2": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_ffeede5eeacd"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "5799e9d87d10b63c": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_4f5e249acc6c"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "810b72d9da65c1b3": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_8a8873edaac2"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "85549741c7e83d77": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_f84fa27a1b54"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "a9127471885bc06d": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_1a4918670323"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "b14681fe1524c9ec": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_ba8b473f295d"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "b204fd0956234b14": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_4d2b795c6f98"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "e17f9d13bd0bf98b": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_097c072e7df3"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "e4b2ff1e7bf21f73": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_508e275e27af"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "fdec0c64a4844a56": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "f9bf8de0be",
+          "transaction_id": "txn_30cb41175311"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "0fb58bf3b3e90841": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "f9bf8de0be_20251114_034000_EST": {
+        "name": "Isabella Fernandez",
+        "user_id": "f9bf8de0be",
+        "address": "742 Sunset Boulevard, Miami, FL 33101",
+        "email": "bella_fernandez92@yahoo.com",
+        "phone_number": "305-555-0729",
+        "date_of_birth": "12/19/1992",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

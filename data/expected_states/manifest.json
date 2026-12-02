@@ -1,0 +1,7 @@
+{
+  "tau2_commit": "eb922f20204e3ed2e639699c87c6844f294d48e2",
+  "tau2_version": null,
+  "retrieval_variant": "no_knowledge",
+  "task_source": "data/tau2/domains/banking_knowledge/tasks/task_*.json",
+  "generated_by": "python -m banking_agent.referee.expected_states"
+}

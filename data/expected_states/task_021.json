@@ -1,0 +1,105 @@
+{
+  "task_id": "task_021",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "52f92832208ff353753b79704c0af651f0905b631e6a45531922e666fe070d4d",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Dmitri Volkov",
+        "user_id": "d2e5bc4124",
+        "address": "7712 Brighton Beach Ave, Brooklyn, NY 11235",
+        "email": "dvolkov77@gmail.com",
+        "phone_number": "718-555-0519",
+        "date_of_birth": "06/30/1982",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Dmitri Volkov (ID: d2e5bc4124)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589"
+      },
+      "output": "Tool given to user: submit_cash_back_dispute_0589\nDescription: Submit a cash back dispute for a specific transaction.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='submit_cash_back_dispute_0589' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"d2e5bc4124\", \"transaction_id\": \"txn_ccbb948ffa10\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"d2e5bc4124\",\n  \"transaction_id\": \"txn_ccbb948ffa10\"\n}\nDispute ID: dsp_86ccdcd2a195\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"d2e5bc4124\", \"transaction_id\": \"txn_5b30a52ac9d6\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"d2e5bc4124\",\n  \"transaction_id\": \"txn_5b30a52ac9d6\"\n}\nDispute ID: dsp_c278b0e9183b\nStatus: SUBMITTED - Your dispute has been queued for review."
+    }
+  ],
+  "changes": {
+    "cash_back_disputes": {
+      "dsp_86ccdcd2a195": {
+        "dispute_id": "dsp_86ccdcd2a195",
+        "user_id": "d2e5bc4124",
+        "transaction_id": "txn_ccbb948ffa10",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_c278b0e9183b": {
+        "dispute_id": "dsp_c278b0e9183b",
+        "user_id": "d2e5bc4124",
+        "transaction_id": "txn_5b30a52ac9d6",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "63c7544c2defd72b": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "d2e5bc4124",
+          "transaction_id": "txn_ccbb948ffa10"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "8b27c283466d4b22": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "d2e5bc4124",
+          "transaction_id": "txn_5b30a52ac9d6"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "0fb58bf3b3e90841": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "d2e5bc4124_20251114_034000_EST": {
+        "name": "Dmitri Volkov",
+        "user_id": "d2e5bc4124",
+        "address": "7712 Brighton Beach Ave, Brooklyn, NY 11235",
+        "email": "dvolkov77@gmail.com",
+        "phone_number": "718-555-0519",
+        "date_of_birth": "06/30/1982",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

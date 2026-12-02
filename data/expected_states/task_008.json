@@ -1,0 +1,20 @@
+{
+  "task_id": "task_008",
+  "reward_basis": [
+    "ACTION"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "reason": "customer_demands_after_unavailable_offer_refusal",
+        "summary": ""
+      },
+      "output": "Transfer successful (reason: customer_demands_after_unavailable_offer_refusal). A human agent will assist you shortly."
+    }
+  ],
+  "changes": {}
+}

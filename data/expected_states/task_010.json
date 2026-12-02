@@ -1,0 +1,55 @@
+{
+  "task_id": "task_010",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "d34ce8cd0135ef856b0602f0ab7880e60ec52f2255961e2a81ef7594dea9c43f",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Wei Chen",
+        "user_id": "76ad9cc60e",
+        "address": "88 Harbor View Court, Boston, MA 02110",
+        "email": "wei.chen.boston@gmail.com",
+        "phone_number": "617-555-0834",
+        "date_of_birth": "04/17/1979",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Wei Chen (ID: 76ad9cc60e)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "user",
+      "name": "submit_referral",
+      "arguments": {
+        "user_id": "76ad9cc60e",
+        "account_type": "Platinum Rewards Card"
+      },
+      "output": "Referral request submitted successfully!\n  - Referral ID: fa2896839e417592\n  - Referrer ID: 76ad9cc60e\n  - Account Type: Platinum Rewards Card\n  - Status: NO_PROGRESS\n  - Date: 11/14/2025\n\nShare your referral ID with the person you're referring. They will need to use this when applying for their account."
+    }
+  ],
+  "changes": {
+    "referrals": {
+      "fa2896839e417592": {
+        "referral_id": "fa2896839e417592",
+        "referrer_id": "76ad9cc60e",
+        "referred_account_type": "Platinum Rewards Card",
+        "referral_status": "NO_PROGRESS",
+        "date": "11/14/2025"
+      }
+    },
+    "verification_history": {
+      "76ad9cc60e_20251114_034000_EST": {
+        "name": "Wei Chen",
+        "user_id": "76ad9cc60e",
+        "address": "88 Harbor View Court, Boston, MA 02110",
+        "email": "wei.chen.boston@gmail.com",
+        "phone_number": "617-555-0834",
+        "date_of_birth": "04/17/1979",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

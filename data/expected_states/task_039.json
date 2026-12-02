@@ -1,0 +1,393 @@
+{
+  "task_id": "task_039",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "50cedbe99d2ce9f9a1db5d02ff8e894a9d594340adf43c36c779c3acbb4e56c4",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Kwame Asante",
+        "user_id": "01f21c9970",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "email": "midnight_runner_42@gmail.com",
+        "phone_number": "215-555-0267",
+        "date_of_birth": "11/22/1983",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Kwame Asante (ID: 01f21c9970)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_user_dispute_history_7291"
+      },
+      "output": "Tool unlocked: get_user_dispute_history_7291\nDescription: Retrieve a user's credit card transaction dispute history from the transaction_disputes table. Returns all credit card transaction disputes filed by the user, including dispute IDs, transaction IDs, dispute reasons, statuses, and submission dates.\n\nTool: get_user_dispute_history_7291\nDescription: Retrieve a user's credit card transaction dispute history from the transaction_disputes table. Returns all credit card transaction disputes filed by the user, including dispute IDs, transaction IDs, dispute reasons, statuses, and submission dates.\nParameters:\n  - user_id: string (required) - The user's unique identifier in the system\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='get_user_dispute_history_7291' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "get_user_dispute_history_7291",
+        "arguments": "{\"user_id\": \"01f21c9970\"}"
+      },
+      "output": "User transaction dispute history retrieved successfully.\n\nExecuted: get_user_dispute_history_7291\nTransaction dispute history for user 01f21c9970:\n\nNo transaction disputes found for this user."
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "get_card_last_4_digits"
+      },
+      "output": "Tool given to user: get_card_last_4_digits\nDescription: Look up the last 4 digits of a credit card number.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='get_card_last_4_digits' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "get_card_last_4_digits",
+        "arguments": "{\"credit_card_account_id\": \"cc_01f21c9970_gold\"}"
+      },
+      "output": "Card information retrieved successfully.\n\nExecuted: get_card_last_4_digits\nArguments: {\n  \"credit_card_account_id\": \"cc_01f21c9970_gold\"\n}\nLast 4 digits of card: 1652"
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829"
+      },
+      "output": "Tool unlocked: file_credit_card_transaction_dispute_4829\nDescription: File a formal dispute for a credit card transaction.\n\nTool: file_credit_card_transaction_dispute_4829\nDescription: File a formal dispute for a credit card transaction.\nParameters:\n  - transaction_id: string (required) - The unique identifier for the transaction being disputed\n  - card_action: string (required) - Flag indicating the card's status. Must be one of: 'keep_active' (card remains active, dispute only), 'cancel_and_reissue' (card is being cancelled and replaced). This is for record-keeping only and does NOT order a replacement card.\n  - card_last_4_digits: string (required) - Last 4 digits of the credit card number\n  - full_name: string (required) - Full legal name of the cardholder\n  - user_id: string (required) - The user's unique identifier in the system\n  - phone: string (required) - Contact phone number\n  - email: string (required) - Contact email address\n  - address: string (required) - Contact mailing address\n  - contacted_merchant: boolean (required) - Whether the user attempted to resolve the issue with the merchant first\n  - purchase_date: string (required) - Date when the purchase was made, format MM/DD/YYYY\n  - issue_noticed_date: string (required) - Date when the user noticed the issue, format MM/DD/YYYY\n  - dispute_reason: string (required) - Reason for the dispute. Must be one of: 'unauthorized_fraudulent_charge', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'goods_services_not_as_described', 'canceled_subscription_still_charging', 'refund_never_processed'\n  - resolution_requested: string (required) - Resolution being requested. Must be one of: 'full_refund', 'partial_refund'\n  - eligible_for_provisional_credit: boolean (required) - Whether the user is eligible for provisional credit\n  - partial_refund_amount: number (optional) - Amount requested for partial refund (required only if resolution_requested is 'partial_refund')\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='file_credit_card_transaction_dispute_4829' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_f7ce44574766\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/23/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_79b3afb59a1c\nTransaction: txn_f7ce44574766\nReason: Duplicate Charge\nResolution Requested: Full Refund\nProvisional Credit: ELIGIBLE - Credit will be applied within 2 business days."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_a450807f1148\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": false, \"purchase_date\": \"10/09/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_2750795ffe7e\nTransaction: txn_a450807f1148\nReason: Unauthorized Fraudulent Charge\nResolution Requested: Full Refund\nProvisional Credit: ELIGIBLE - Credit will be applied within 2 business days."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_182e896e1c97\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"10/26/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"duplicate_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": true}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_724e3fc6e879\nTransaction: txn_182e896e1c97\nReason: Duplicate Charge\nResolution Requested: Full Refund\nProvisional Credit: ELIGIBLE - Credit will be applied within 2 business days."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_2f16599b9075\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": false, \"purchase_date\": \"10/11/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"unauthorized_fraudulent_charge\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_6d3fd7ab85a6\nTransaction: txn_2f16599b9075\nReason: Unauthorized Fraudulent Charge\nResolution Requested: Full Refund\nProvisional Credit: Not eligible at this time."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_39469d5db822\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"11/04/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"goods_services_not_as_described\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_3c5949045042\nTransaction: txn_39469d5db822\nReason: Goods Services Not As Described\nResolution Requested: Full Refund\nProvisional Credit: Not eligible at this time."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_02bf2e9dcfa7\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"11/11/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"incorrect_amount\", \"resolution_requested\": \"partial_refund\", \"partial_refund_amount\": 50, \"eligible_for_provisional_credit\": false}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_edef92593e79\nTransaction: txn_02bf2e9dcfa7\nReason: Incorrect Amount\nResolution Requested: Partial Refund\nPartial Refund Amount: $50.00\nProvisional Credit: Not eligible at this time."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_b94ce7d77e7f\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"11/06/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"canceled_subscription_still_charging\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_be27e065e12d\nTransaction: txn_b94ce7d77e7f\nReason: Canceled Subscription Still Charging\nResolution Requested: Full Refund\nProvisional Credit: Not eligible at this time."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "file_credit_card_transaction_dispute_4829",
+        "arguments": "{\"transaction_id\": \"txn_d8e6e3386b89\", \"card_action\": \"cancel_and_reissue\", \"card_last_4_digits\": \"1652\", \"full_name\": \"Kwame Asante\", \"user_id\": \"01f21c9970\", \"phone\": \"215-555-0267\", \"email\": \"midnight_runner_42@gmail.com\", \"address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"contacted_merchant\": true, \"purchase_date\": \"11/13/2025\", \"issue_noticed_date\": \"11/14/2025\", \"dispute_reason\": \"refund_never_processed\", \"resolution_requested\": \"full_refund\", \"eligible_for_provisional_credit\": false}"
+      },
+      "output": "Credit card transaction dispute filed successfully. A case has been opened and will be reviewed within 10 business days.\n\nExecuted: file_credit_card_transaction_dispute_4829\nDispute ID: dsp_e2af0fee3326\nTransaction: txn_d8e6e3386b89\nReason: Refund Never Processed\nResolution Requested: Full Refund\nProvisional Credit: Not eligible at this time."
+    },
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "order_replacement_credit_card_7291"
+      },
+      "output": "Tool unlocked: order_replacement_credit_card_7291\nDescription: Order a replacement credit card for a customer. The old card will be automatically cancelled when the replacement is ordered.\n\nTool: order_replacement_credit_card_7291\nDescription: Order a replacement credit card for a customer. The old card will be automatically cancelled when the replacement is ordered.\nParameters:\n  - credit_card_account_id: string (required) - The credit card account ID for the card being replaced\n  - user_id: string (required) - The user's unique identifier in the system\n  - shipping_address: string (required) - Full shipping address where the new card should be sent\n  - reason: string (required) - Reason for replacement. Must be one of: 'fraud_suspected', 'lost', 'stolen', 'damaged', 'expired', 'other'\n  - expedited_shipping: boolean (optional) - Whether to use expedited shipping (2-3 business days instead of 7-10)\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='order_replacement_credit_card_7291' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "order_replacement_credit_card_7291",
+        "arguments": "{\"credit_card_account_id\": \"cc_01f21c9970_gold\", \"user_id\": \"01f21c9970\", \"shipping_address\": \"4532 Magnolia Lane, Philadelphia, PA 19103\", \"reason\": \"fraud_suspected\", \"expedited_shipping\": true}"
+      },
+      "output": "Order ID: ccord_971bf29f448e\nCard Account: cc_01f21c9970_gold\nReason: Fraud Suspected\nShipping Address: 4532 Magnolia Lane, Philadelphia, PA 19103\nShipping Method: Expedited\nExpected Delivery: 2-3 business days\n\nThe old card has been cancelled for security. The new card will have the same account number but a new card number and CVV."
+    }
+  ],
+  "changes": {
+    "agent_discoverable_tools": {
+      "442e1c93c0f2fea9": {
+        "tool_name": "order_replacement_credit_card_7291",
+        "status": "CALLED"
+      },
+      "67b5d746b18c8002": {
+        "tool_name": "get_user_dispute_history_7291",
+        "status": "CALLED"
+      },
+      "921987ee3906e315": {
+        "tool_name": "file_credit_card_transaction_dispute_4829",
+        "status": "CALLED"
+      }
+    },
+    "credit_card_accounts": {
+      "cc_01f21c9970_gold": {
+        "account_id": "cc_01f21c9970_gold",
+        "user_id": "01f21c9970",
+        "card_type": "Gold Rewards Card",
+        "date_of_account_open": "06/15/2024",
+        "current_balance": "$4,426.24",
+        "reward_points": "11046 points",
+        "status": "CLOSED",
+        "closed_date": "11/14/2025"
+      }
+    },
+    "credit_card_orders": {
+      "ccord_971bf29f448e": {
+        "order_id": "ccord_971bf29f448e",
+        "credit_card_account_id": "cc_01f21c9970_gold",
+        "user_id": "01f21c9970",
+        "shipping_address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "reason": "fraud_suspected",
+        "expedited_shipping": true,
+        "order_date": "11/14/2025",
+        "status": "ORDERED",
+        "old_card_cancelled": true
+      }
+    },
+    "transaction_disputes": {
+      "dsp_2750795ffe7e": {
+        "dispute_id": "dsp_2750795ffe7e",
+        "transaction_id": "txn_a450807f1148",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": false,
+        "purchase_date": "10/09/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "unauthorized_fraudulent_charge",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": true,
+        "provisional_credit_given": true,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_3c5949045042": {
+        "dispute_id": "dsp_3c5949045042",
+        "transaction_id": "txn_39469d5db822",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "11/04/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "goods_services_not_as_described",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": false,
+        "provisional_credit_given": false,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_6d3fd7ab85a6": {
+        "dispute_id": "dsp_6d3fd7ab85a6",
+        "transaction_id": "txn_2f16599b9075",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": false,
+        "purchase_date": "10/11/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "unauthorized_fraudulent_charge",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": false,
+        "provisional_credit_given": false,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_724e3fc6e879": {
+        "dispute_id": "dsp_724e3fc6e879",
+        "transaction_id": "txn_182e896e1c97",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "10/26/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "duplicate_charge",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": true,
+        "provisional_credit_given": true,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_79b3afb59a1c": {
+        "dispute_id": "dsp_79b3afb59a1c",
+        "transaction_id": "txn_f7ce44574766",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "10/23/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "duplicate_charge",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": true,
+        "provisional_credit_given": true,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_be27e065e12d": {
+        "dispute_id": "dsp_be27e065e12d",
+        "transaction_id": "txn_b94ce7d77e7f",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "11/06/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "canceled_subscription_still_charging",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": false,
+        "provisional_credit_given": false,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_e2af0fee3326": {
+        "dispute_id": "dsp_e2af0fee3326",
+        "transaction_id": "txn_d8e6e3386b89",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "11/13/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "refund_never_processed",
+        "resolution_requested": "full_refund",
+        "partial_refund_amount": null,
+        "eligible_for_provisional_credit": false,
+        "provisional_credit_given": false,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_edef92593e79": {
+        "dispute_id": "dsp_edef92593e79",
+        "transaction_id": "txn_02bf2e9dcfa7",
+        "user_id": "01f21c9970",
+        "card_action": "cancel_and_reissue",
+        "card_last_4_digits": "1652",
+        "full_name": "Kwame Asante",
+        "phone": "215-555-0267",
+        "email": "midnight_runner_42@gmail.com",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "contacted_merchant": true,
+        "purchase_date": "11/11/2025",
+        "issue_noticed_date": "11/14/2025",
+        "dispute_reason": "incorrect_amount",
+        "resolution_requested": "partial_refund",
+        "partial_refund_amount": 50.0,
+        "eligible_for_provisional_credit": false,
+        "provisional_credit_given": false,
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "0a58f6804300efdd": {
+        "tool_name": "get_card_last_4_digits",
+        "arguments": {
+          "credit_card_account_id": "cc_01f21c9970_gold"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "941a35327f4e9d73": {
+        "tool_name": "get_card_last_4_digits",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "01f21c9970_20251114_034000_EST": {
+        "name": "Kwame Asante",
+        "user_id": "01f21c9970",
+        "address": "4532 Magnolia Lane, Philadelphia, PA 19103",
+        "email": "midnight_runner_42@gmail.com",
+        "phone_number": "215-555-0267",
+        "date_of_birth": "11/22/1983",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

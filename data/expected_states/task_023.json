@@ -1,0 +1,59 @@
+{
+  "task_id": "task_023",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "4c7ebeb42b05795d9dbedae136a3c5053f6bf7343c1548557d44453e9024756d",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Yuki Nakamura",
+        "user_id": "224959b99e",
+        "address": "3421 Sakura Avenue, Portland, OR 97205",
+        "email": "yuki.nakamura@simba.com",
+        "phone_number": "503-555-0842",
+        "date_of_birth": "05/12/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Yuki Nakamura (ID: 224959b99e)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "user",
+      "name": "apply_for_credit_card",
+      "arguments": {
+        "card_type": "Diamond Elite Card",
+        "customer_name": "Yuki Nakamura",
+        "annual_income": 95000,
+        "rho_bank_subscription": false
+      },
+      "output": "Credit card application submitted:\nYour application has been successfully submitted. You will receive a decision within 5-7 business days via email."
+    }
+  ],
+  "changes": {
+    "credit_card_applications": {
+      "29d03c526e9de7a3": {
+        "application_id": "29d03c526e9de7a3",
+        "card_type": "Diamond Elite Card",
+        "customer_name": "Yuki Nakamura",
+        "annual_income": 95000.0,
+        "rho_bank_subscription": false,
+        "status": "PENDING",
+        "date": "11/14/2025"
+      }
+    },
+    "verification_history": {
+      "224959b99e_20251114_034000_EST": {
+        "name": "Yuki Nakamura",
+        "user_id": "224959b99e",
+        "address": "3421 Sakura Avenue, Portland, OR 97205",
+        "email": "yuki.nakamura@simba.com",
+        "phone_number": "503-555-0842",
+        "date_of_birth": "05/12/1991",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "task_id": "task_017",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "5b79aebf02a31c990ca3c2c1d22b111946750d2768e8bfe25aa8aa37c9419e5d",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Kenji Tanaka",
+        "user_id": "6680a37184",
+        "address": "1847 Cherry Blossom Lane, Seattle, WA 98101",
+        "email": "kenji.tanaka@outlook.com",
+        "phone_number": "206-555-0293",
+        "date_of_birth": "07/22/1985",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Kenji Tanaka (ID: 6680a37184)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589"
+      },
+      "output": "Tool given to user: submit_cash_back_dispute_0589\nDescription: Submit a cash back dispute for a specific transaction.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='submit_cash_back_dispute_0589' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"6680a37184\", \"transaction_id\": \"txn_cfabb609133d\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"6680a37184\",\n  \"transaction_id\": \"txn_cfabb609133d\"\n}\nDispute ID: dsp_d2b606a746e5\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"6680a37184\", \"transaction_id\": \"txn_913d14a20dc5\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"6680a37184\",\n  \"transaction_id\": \"txn_913d14a20dc5\"\n}\nDispute ID: dsp_d313c3405dc0\nStatus: SUBMITTED - Your dispute has been queued for review."
+    }
+  ],
+  "changes": {
+    "cash_back_disputes": {
+      "dsp_d2b606a746e5": {
+        "dispute_id": "dsp_d2b606a746e5",
+        "user_id": "6680a37184",
+        "transaction_id": "txn_cfabb609133d",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_d313c3405dc0": {
+        "dispute_id": "dsp_d313c3405dc0",
+        "user_id": "6680a37184",
+        "transaction_id": "txn_913d14a20dc5",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "c6faaccb134291d0": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "6680a37184",
+          "transaction_id": "txn_913d14a20dc5"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "f77ff0b4efd8f302": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "6680a37184",
+          "transaction_id": "txn_cfabb609133d"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "0fb58bf3b3e90841": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "6680a37184_20251114_034000_EST": {
+        "name": "Kenji Tanaka",
+        "user_id": "6680a37184",
+        "address": "1847 Cherry Blossom Lane, Seattle, WA 98101",
+        "email": "kenji.tanaka@outlook.com",
+        "phone_number": "206-555-0293",
+        "date_of_birth": "07/22/1985",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

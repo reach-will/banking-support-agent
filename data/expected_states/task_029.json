@@ -1,0 +1,205 @@
+{
+  "task_id": "task_029",
+  "reward_basis": [
+    "DB"
+  ],
+  "start_hash": "de21cccda87fd7a22714b521d445ff8cde6a282bd527d2a1d10f252b7ebb6fd4",
+  "expected_hash": "be8ece273d32790321e1b85d854748f53a8a4d9c63425dbd87c8b27dbae62240",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "log_verification",
+      "arguments": {
+        "name": "Fatima Al-Hassan",
+        "user_id": "890389b165",
+        "address": "1923 Oak Park Boulevard, Detroit, MI 48226",
+        "email": "coffeelover_fati@protonmail.com",
+        "phone_number": "313-555-0246",
+        "date_of_birth": "12/05/1993",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      },
+      "output": "Verification logged successfully.\n  - User: Fatima Al-Hassan (ID: 890389b165)\n  - Verified at: 2025-11-14 03:40:00 EST"
+    },
+    {
+      "requestor": "assistant",
+      "name": "give_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589"
+      },
+      "output": "Tool given to user: submit_cash_back_dispute_0589\nDescription: Submit a cash back dispute for a specific transaction.\nArguments: (no arguments)\n\nThe user can now execute this action by calling `call_discoverable_user_tool` with discoverable_tool_name='submit_cash_back_dispute_0589' and the same arguments."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_57ecc6da56c2\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_57ecc6da56c2\"\n}\nDispute ID: dsp_9415298ed013\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_d80aef98f532\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_d80aef98f532\"\n}\nDispute ID: dsp_942089bf96d0\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_896ac64b98d7\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_896ac64b98d7\"\n}\nDispute ID: dsp_cde579c54b36\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_adea68821a1d\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_adea68821a1d\"\n}\nDispute ID: dsp_e3462a840774\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_0be1ccc37761\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_0be1ccc37761\"\n}\nDispute ID: dsp_cc5d01425fec\nStatus: SUBMITTED - Your dispute has been queued for review."
+    },
+    {
+      "requestor": "user",
+      "name": "call_discoverable_user_tool",
+      "arguments": {
+        "discoverable_tool_name": "submit_cash_back_dispute_0589",
+        "arguments": "{\"user_id\": \"890389b165\", \"transaction_id\": \"txn_e647e242ce96\"}"
+      },
+      "output": "Cash back dispute submitted successfully. Your case has been queued for review.\n\nExecuted: submit_cash_back_dispute_0589\nArguments: {\n  \"user_id\": \"890389b165\",\n  \"transaction_id\": \"txn_e647e242ce96\"\n}\nDispute ID: dsp_022fb9226821\nStatus: SUBMITTED - Your dispute has been queued for review."
+    }
+  ],
+  "changes": {
+    "cash_back_disputes": {
+      "dsp_022fb9226821": {
+        "dispute_id": "dsp_022fb9226821",
+        "user_id": "890389b165",
+        "transaction_id": "txn_e647e242ce96",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_9415298ed013": {
+        "dispute_id": "dsp_9415298ed013",
+        "user_id": "890389b165",
+        "transaction_id": "txn_57ecc6da56c2",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_942089bf96d0": {
+        "dispute_id": "dsp_942089bf96d0",
+        "user_id": "890389b165",
+        "transaction_id": "txn_d80aef98f532",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_cc5d01425fec": {
+        "dispute_id": "dsp_cc5d01425fec",
+        "user_id": "890389b165",
+        "transaction_id": "txn_0be1ccc37761",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_cde579c54b36": {
+        "dispute_id": "dsp_cde579c54b36",
+        "user_id": "890389b165",
+        "transaction_id": "txn_896ac64b98d7",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      },
+      "dsp_e3462a840774": {
+        "dispute_id": "dsp_e3462a840774",
+        "user_id": "890389b165",
+        "transaction_id": "txn_adea68821a1d",
+        "submitted_at": "11/14/2025",
+        "status": "SUBMITTED"
+      }
+    },
+    "user_discoverable_tool_calls": {
+      "2a95de5835d77a60": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_e647e242ce96"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "576487211a723ef1": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_57ecc6da56c2"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "8b4e2025f079d543": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_d80aef98f532"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "a5f376ad3f68c0f6": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_adea68821a1d"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "a8665acd1b896668": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_896ac64b98d7"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      },
+      "bb43aedcb3c0945d": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "arguments": {
+          "user_id": "890389b165",
+          "transaction_id": "txn_0be1ccc37761"
+        },
+        "called_at": "11/14/2025",
+        "status": "CALLED"
+      }
+    },
+    "user_discoverable_tools": {
+      "0fb58bf3b3e90841": {
+        "tool_name": "submit_cash_back_dispute_0589",
+        "status": "GIVEN"
+      }
+    },
+    "verification_history": {
+      "890389b165_20251114_034000_EST": {
+        "name": "Fatima Al-Hassan",
+        "user_id": "890389b165",
+        "address": "1923 Oak Park Boulevard, Detroit, MI 48226",
+        "email": "coffeelover_fati@protonmail.com",
+        "phone_number": "313-555-0246",
+        "date_of_birth": "12/05/1993",
+        "time_verified": "2025-11-14 03:40:00 EST"
+      }
+    }
+  }
+}

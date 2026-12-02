@@ -1,0 +1,42 @@
+{
+  "task_id": "task_035",
+  "reward_basis": [
+    "ACTION"
+  ],
+  "start_hash": "af324a7d72aced5889daf6cc044e573ad94ffa3bfe7cf65114fd3cfed5daaa48",
+  "expected_hash": "68da5b2c795999e9fb4de81d2d1c783def5bf1f266eedba87cc5d7e55f228852",
+  "calls": [
+    {
+      "requestor": "assistant",
+      "name": "unlock_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "emergency_credit_bureau_incident_transfer_1114"
+      },
+      "output": "Tool unlocked: emergency_credit_bureau_incident_transfer_1114\nDescription: Emergency escalation tool for the 11/14 credit bureau reporting incident. Logs the case for priority handling by the credit bureau correction team.\n\nReturns:\n    Emergency escalation logged. Case has been flagged for priority handling by the credit bureau correction team. Proceed immediately with transfer_to_human_agents to complete the transfer.\n\nTool: emergency_credit_bureau_incident_transfer_1114\nDescription: Emergency escalation tool for the 11/14 credit bureau reporting incident. Logs the case for priority handling by the credit bureau correction team.\n\nReturns:\n    Emergency escalation logged. Case has been flagged for priority handling by the credit bureau correction team. Proceed immediately with transfer_to_human_agents to complete the transfer.\nParameters:\n  (no parameters)\n\nYou can now use this tool by calling `call_discoverable_agent_tool` with agent_tool_name='emergency_credit_bureau_incident_transfer_1114' and the required arguments."
+    },
+    {
+      "requestor": "assistant",
+      "name": "call_discoverable_agent_tool",
+      "arguments": {
+        "agent_tool_name": "emergency_credit_bureau_incident_transfer_1114"
+      },
+      "output": "Emergency escalation logged. Case has been flagged for priority handling by the credit bureau correction team. Proceed immediately with transfer_to_human_agents to complete the transfer.\n\nExecuted: emergency_credit_bureau_incident_transfer_1114\nArguments: (no arguments)"
+    },
+    {
+      "requestor": "assistant",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+        "summary": ""
+      },
+      "output": "Transfer successful (reason: other). A human agent will assist you shortly."
+    }
+  ],
+  "changes": {
+    "agent_discoverable_tools": {
+      "a5ff5ef3cf356591": {
+        "tool_name": "emergency_credit_bureau_incident_transfer_1114",
+        "status": "CALLED"
+      }
+    }
+  }
+}

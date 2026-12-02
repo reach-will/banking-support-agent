@@ -12,8 +12,15 @@ Keeping tau2's tool names and arguments is necessary, not sufficient. Grading co
    - Unlocking (`unlock_discoverable_agent_tool`) is kept in memory, not in the database.
    - Calling a hidden tool (`call_discoverable_agent_tool`) writes a log row to `agent_discoverable_tools` when the tool changes data, **or** when it is on a read-log allowlist. tau2 builds that allowlist per task from the task's correct calls (`read_log_allowlist`, `tau2/runner/build.py`). So for some read-only hidden tools, whether a row is written depends on the task.
    - Giving a tool to the customer (`give_discoverable_user_tool`) writes a row to `user_discoverable_tools`.
-6. **Customer tools write to the same database** as agent tools. Example: in task_016 the customer's tool records a purchase for another user.
-7. **Per-task starting data.** 53 tasks merge `initialization_data` into `db.json` before the run. The expected states assume that merge.
+6. **Per-task tool settings.** Four tasks put a `task_config` record in their starting data; a dispute tool reads `dispute_settings` from it.
+7. **Numbers in hidden-tool arguments become floats.** `call_discoverable_agent_tool` parses its JSON `arguments` with `parse_int=float`, so `33` and `33.0` give the same ID and the same stored value.
+8. **Partial writes survive exceptions.** tau2's database is an in-memory dict: if a tool raises halfway, its earlier changes stay. My storage keeps them too (the session saves even when the call raises), and the exception becomes `"Error: <message>"`, as in tau2's `get_response`.
+9. **Customer tools write to the same database** as agent tools. Example: in task_016 the customer's tool records a purchase for another user.
+10. **Per-task starting data.** 53 tasks merge `initialization_data` into `db.json` before the run. The expected states assume that merge.
+
+## Odd but kept
+
+- **Hidden tools can be called by name directly.** tau2's `use_tool` accepts any tool on the toolkit, hidden ones included, and a direct call skips the unlock check and the call log. My environment behaves the same. The agent is never shown hidden tools' schemas, so a direct call means the model guessed a name; the agent loop should flag it.
 
 ## Does not need to match
 
@@ -31,4 +38,10 @@ task_083: all 4 correct dispute calls fail in tau2 (`missing 1 required position
 
 ## How it is enforced
 
-A conformance test: for every task, run the correct calls through my tools from the task's starting state and compare the result with `data/expected_states/`, row by row. A task's grade means something only while its conformance check passes.
+`tests/test_conformance.py`, for every task:
+
+- **End state, row by row:** run the correct calls through my environment from the task's starting state and compare with `data/expected_states/`, type-exact (`1` vs `1.0` and `True` vs `1` differ, as in tau2's hash). A failure lists the differing rows and fields.
+- **tau2's own hash:** my start and end states hash to the `start_hash` and `expected_hash` tau2 recorded, an independent check on the saved row changes.
+- **Outputs:** every call returns exactly tau2's text. Not graded, but it is what the agent reads.
+
+Status 2026-12-02: all 97 tasks pass all three. Checked that the test can fail: dropping updates in the storage layer fails 48 tasks; an empty read-log allowlist fails 54.

@@ -13,6 +13,7 @@ Prototype first: small, complete, every part measured. Each step's eval is writt
 - Write the tools with tau2's names and arguments ([tool-contract.md](tool-contract.md)).
 - Conformance test: every task's correct calls, run through my tools, reach `data/expected_states/`, row by row.
 - **Done when:** all tasks pass conformance, or each failure is explained in a committed note.
+- **Done 2026-12-02:** tools ported from tau2 ([ADR 0001 amendment](adr/0001-foundation-and-data.md)) onto SQLite JSON records ([ADR 0003](adr/0003-sqlite-json-records.md)); all 97 tasks pass ([tool-contract.md](tool-contract.md)).
 
 ## 2. Retrieval
 

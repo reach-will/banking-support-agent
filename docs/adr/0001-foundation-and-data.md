@@ -1,6 +1,6 @@
 # ADR 0001: New foundation, tau2 banking data only
 
-- Status: accepted
+- Status: accepted (amended 2026-12-02: the tool layer is a port, see "Amendment")
 - Date: 2026-12-02
 
 ## Context
@@ -30,6 +30,14 @@ A task stores its correct outcome as **tool calls**, not as a database. tau2's g
 - The tool layer is the one part I can't design freely, because the ground truth is written in its vocabulary. Everything around it is mine.
 - Results are not comparable with the tau2 leaderboard, and are never presented as such.
 - If I later want different tools, the correct calls must be translated and the translation proven by reaching the same end states.
+
+## Amendment (2026-12-02): the tool layer is ported from tau2
+
+The tools are about 4,700 lines of tau2's business logic (68 tools, 42 of which write), and the tasks' correct calls use the hidden-tool mechanism plus 42 different hidden tools. To reach the expected states, every rule must behave exactly like tau2's. Rewriting them would be days of work on bank rules, not on the skills this project is for.
+
+- **Ported, credited under tau2's MIT licence** (`src/bankagent/tau2_port/`): the tools, their query helpers, the ID generators and fixed clock, and the decorators they use. Each file names its source file and commit and lists what changed (imports only, for the tools).
+- **Mine:** the SQLite storage the ported tools run on ([ADR 0003](0003-sqlite-json-records.md)), the environment that runs one call per transaction, the conformance test, and everything after step 1 (tool schemas for the model, agent, retrieval, customer, grader, guardrails, traces).
+- So "no tau2 code" now reads: no tau2 package, harness or grader; the tool layer is a credited port.
 
 ## Alternatives considered
 

@@ -2,7 +2,7 @@
 
 A customer-support agent for a simulated bank, built and evaluated entirely on one laptop: no paid APIs, no Docker. It searches a 698-document knowledge base and acts on customer accounts.
 
-The data comes from the banking domain of [tau2-bench](https://github.com/sierra-research/tau2-bench) (MIT), copied unchanged. All code is mine: tools, agent loop, retrieval, simulated customer, grader, guardrails and traces. No tau2 code is used.
+The data comes from the banking domain of [tau2-bench](https://github.com/sierra-research/tau2-bench) (MIT), copied unchanged. The bank's tool logic is ported from tau2 and credited, so it behaves exactly as the benchmark expects. Everything else is mine: storage, environment, agent loop, retrieval, simulated customer, grader, guardrails and traces. No tau2 package, harness or grader is used.
 
 ## What it is for
 
@@ -20,6 +20,14 @@ The hard part is a small local model. Evals have to show progress even when whol
 
 ## Running
 
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -e ".[dev]"      # macOS/Linux: .venv/bin/pip
+.venv/Scripts/python -m pytest             # conformance test: all 97 tasks
+```
+
+For the model:
+
 1. Install [Ollama](https://ollama.com) (on Windows: `winget install Ollama.Ollama`) and pull the models: `ollama pull qwen3:1.7b` and `ollama pull qwen3:4b`.
 2. Start the project's own Ollama server, which uses the settings chosen in step 0 (flash attention, 8-bit KV cache) on port 11435 and leaves any machine-wide Ollama alone:
    ```bash
@@ -31,6 +39,7 @@ The hard part is a small local model. Evals have to show progress even when whol
 
 - [ADR 0001: new foundation, tau2 banking data only](docs/adr/0001-foundation-and-data.md)
 - [ADR 0002: local, in-process stack](docs/adr/0002-local-in-process-stack.md)
+- [ADR 0003: SQLite with one JSON record per row](docs/adr/0003-sqlite-json-records.md)
 - [Tool contract: what must match tau2](docs/tool-contract.md)
 - [Data](data/README.md)
 - [Roadmap](docs/roadmap.md)
@@ -42,7 +51,7 @@ The hard part is a small local model. Evals have to show progress even when whol
 |---|---|
 | Planning docs, data copied | done |
 | 0. Measure the machine | done: [step0-machine.md](docs/measurements/step0-machine.md) |
-| 1. Data and tools | not started |
+| 1. Data and tools | done: all 97 tasks pass the conformance test |
 | 2. Retrieval | not started |
 | 3. Agent and grader | not started |
 | 4. Traces | not started |

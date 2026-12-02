@@ -1,0 +1,15 @@
+# Personal notes and prompts
+notes/
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Local runs, traces, model caches
+runs/
+.phoenix/

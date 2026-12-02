@@ -1,5 +1,7 @@
 # Banking Support Agent (local)
 
+[![tests](https://github.com/reach-will/banking-support-agent-local/actions/workflows/tests.yml/badge.svg)](https://github.com/reach-will/banking-support-agent-local/actions/workflows/tests.yml)
+
 A customer-support agent for a simulated bank, built and evaluated entirely on one laptop: no paid APIs, no Docker. It searches a 698-document knowledge base and acts on customer accounts.
 
 The data comes from the banking domain of [tau2-bench](https://github.com/sierra-research/tau2-bench) (MIT), copied unchanged. The bank's tool logic is ported from tau2 and credited, so it behaves exactly as the benchmark expects. Everything else is mine: storage, environment, agent loop, retrieval, simulated customer, grader, guardrails and traces. No tau2 package, harness or grader is used.

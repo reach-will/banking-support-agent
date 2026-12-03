@@ -4,7 +4,7 @@
 
 A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent looks up the bank's internal policy, follows it, and carries out the request through the bank's account tools.
 
-**Status: in progress.** The bank environment, the ground truth for grading and the knowledge-base search are built and tested. The agent loop is next.
+**Status: in progress.** The bank environment, grading, knowledge-base search and a first agent loop are built and tested. The agent runs on 5 scenarios with a scripted customer; the simulated customer is next.
 
 ## The task
 
@@ -55,7 +55,8 @@ The policy documents, database and scenarios are copied from τ²-bench unchange
 
 - [x] Bank database, account tools and conformance test (all 97 scenarios pass)
 - [x] Knowledge-base search: BM25, dense, hybrid and reranked, with an offline retrieval eval
-- [ ] Agent loop and model interface
+- [x] Agent loop (ported from τ²-bench's agent) and model interface, with an Ollama backend
+- [x] Grading plus a diagnostic checklist and rule-based tool-call checks; scripted customer for 5 scenarios
 - [ ] Simulated customer and end-to-end scoring
 - [ ] Tracing (OpenTelemetry)
 - [ ] Guardrails and human handoff
@@ -79,6 +80,13 @@ pip install -e ".[retrieval]"
 python -m bankagent.retrieval.evaluate
 ```
 
+To run the agent on the scripted scenarios, start the project's Ollama server (it runs `qwen3:1.7b` with settings for small GPUs) and run:
+
+```bash
+python scripts/serve_ollama.py &
+python -m bankagent.run --scripted-all
+```
+
 ## Project layout
 
 ```
@@ -86,6 +94,11 @@ src/bankagent/
   store.py          SQLite storage, one transaction per tool call
   environment.py    runs a tool call for the agent or the customer
   data.py           scenarios, start states, expected end states
+  agent.py          the agent: prompt, tools, tool-calling loop, tool-call checks
+  simulation.py     runs one conversation between a customer and the agent
+  grading.py        pass/fail by the scenario's rules, plus the diagnostic checklist
+  models/           one chat interface; Ollama backend
+  run.py            runs scenarios and prints a results table
   retrieval/        BM25, dense, hybrid, reranking, retrieval eval
   tau2_port/        the bank's tool logic, ported from τ²-bench
 tests/              conformance and retrieval tests

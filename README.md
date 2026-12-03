@@ -1,6 +1,6 @@
 # Banking Support Agent
 
-[![tests](https://github.com/reach-will/banking-support-agent-local/actions/workflows/tests.yml/badge.svg)](https://github.com/reach-will/banking-support-agent-local/actions/workflows/tests.yml)
+[![tests](https://github.com/reach-will/banking-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/reach-will/banking-support-agent/actions/workflows/tests.yml)
 
 A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent finds the relevant policy in the bank's knowledge base and carries out what the customer needs, such as filing a dispute, ordering a replacement card or logging an identity check, through the bank's account tools.
 

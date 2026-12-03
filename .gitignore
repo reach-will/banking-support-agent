@@ -13,3 +13,6 @@ __pycache__/
 # Local runs, traces, model caches
 runs/
 .phoenix/
+
+# Model and embedding caches
+.cache/

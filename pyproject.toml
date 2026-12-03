@@ -7,6 +7,9 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Dense search and reranking. CPU PyTorch is enough and much smaller:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+retrieval = ["sentence-transformers>=5", "numpy>=1.26"]
 
 [build-system]
 requires = ["setuptools>=69"]

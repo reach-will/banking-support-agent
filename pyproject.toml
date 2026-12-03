@@ -3,7 +3,7 @@ name = "bankagent"
 version = "0.1.0"
 description = "A customer-support agent for a retail bank: knowledge-base search, account tools, and evaluation against known outcomes."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["pydantic>=2", "docstring-parser>=0.16"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

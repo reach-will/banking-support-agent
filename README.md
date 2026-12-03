@@ -35,6 +35,8 @@ customer ──► agent loop ──► knowledge-base search ──► 698 poli
                               many hidden until the policy names them
 ```
 
+The agent works entirely through tool calling, and searching the knowledge base is one of its tools: it decides when to search and what to ask, as often as a case needs (agentic RAG), instead of getting one search's results up front.
+
 - **Knowledge-base search.** Hybrid retrieval: BM25 keyword search (SQLite FTS5) and dense vector search (sentence-transformers embeddings), combined with reciprocal rank fusion. Compared against reranking and each method alone in [docs/results/retrieval.md](docs/results/retrieval.md).
 - **Account tools.** 68 tools that read and change customer records: 58 for the agent, 10 for the customer (for example, reading the last four digits of their own card). 44 of the agent's tools are hidden until unlocked, as in the example.
 - **Models.** The agent loop talks to models through one interface, so local models (via Ollama) and hosted APIs are interchangeable and can be compared on the same scenarios.

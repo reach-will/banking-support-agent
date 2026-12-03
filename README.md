@@ -4,7 +4,7 @@
 
 A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent finds the relevant policy in the bank's knowledge base and carries out what the customer needs, such as filing a dispute, ordering a replacement card or logging an identity check, through the bank's account tools.
 
-The bank, its policies and 97 customer scenarios come from the banking domain of the [τ²-bench](https://github.com/sierra-research/tau2-bench) agent benchmark ([how the two relate](#relationship-to-τ-bench)). Each scenario has a known correct outcome, which is what makes the agent measurable.
+The bank, its policies and 97 customer scenarios come from the banking domain of the [τ²-bench](https://github.com/sierra-research/tau2-bench), Sierra Research's benchmark for customer-service agents. Each scenario has a known correct outcome, which is what makes the agent measurable.
 
 ## How it works
 
@@ -28,11 +28,11 @@ customer ──► agent loop ──► knowledge-base search ──► 698 poli
 - **Can that grade be trusted?** A conformance test replays every scenario's correct actions through this project's tools and checks they produce exactly the expected database, confirmed against τ²-bench's own state hashes. It runs in CI. Details: [docs/evaluation.md](docs/evaluation.md).
 - **Does a change help?** Comparisons are paired (same scenarios before and after) and reported with bootstrap confidence intervals.
 
-## Relationship to τ²-bench
+## Built on τ²-bench
 
 [τ²-bench](https://github.com/sierra-research/tau2-bench) is an open benchmark from Sierra Research for conversational agents that use tools. In each scenario a language model plays the customer, the agent under test talks to it and calls tools, and the scenario is graded on the outcome, mainly the state of the database at the end. Its `banking_knowledge` domain adds a bank with a policy knowledge base that the agent has to search to know what to do.
 
-This project builds its own agent and evaluation harness on top of that domain's data. It does not install or import τ²-bench.
+This project builds on that domain's data with its own agent and evaluation harness. It does not install or import τ²-bench.
 
 | | Where it comes from |
 |---|---|

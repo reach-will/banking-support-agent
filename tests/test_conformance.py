@@ -22,7 +22,8 @@ from bankagent.data import (
     task_start_state,
 )
 from bankagent.environment import BankEnvironment
-from bankagent.store import TABLES, Bank, State
+from bankagent.grading import row_diff
+from bankagent.store import Bank
 
 TASKS = task_ids()
 
@@ -36,35 +37,6 @@ def run_correct_calls(task_id: str) -> tuple[BankEnvironment, list[str]]:
         for call in load_expected(task_id)["calls"]
     ]
     return env, outputs
-
-
-def _same(a: object, b: object) -> bool:
-    """Type-exact equality: 1 vs 1.0 and True vs 1 differ, as in tau2's database hash."""
-    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
-
-
-def row_diff(actual: State, expected: State) -> list[str]:
-    """Human-readable differences, one line per differing row (type-exact)."""
-    lines = []
-    for table in TABLES:
-        a, e = actual.get(table, {}), expected.get(table, {})
-        for rid in sorted(a.keys() | e.keys()):
-            if rid not in a:
-                lines.append(f"{table}/{rid}: missing (expected {e[rid]})")
-            elif rid not in e:
-                lines.append(f"{table}/{rid}: unexpected {a[rid]}")
-            elif not _same(a[rid], e[rid]):
-                fields = sorted(
-                    k
-                    for k in a[rid].keys() | e[rid].keys()
-                    if k not in a[rid] or k not in e[rid] or not _same(a[rid][k], e[rid][k])
-                )
-                detail = ", ".join(
-                    f"{k}: {a[rid].get(k, '<absent>')!r} != {e[rid].get(k, '<absent>')!r}"
-                    for k in fields
-                )
-                lines.append(f"{table}/{rid}: {detail}")
-    return lines
 
 
 def test_start_state_loads_unchanged():

@@ -4,7 +4,7 @@
 
 A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent finds the relevant policy in the bank's knowledge base and carries out what the customer needs, such as filing a dispute, ordering a replacement card or logging an identity check, through the bank's account tools.
 
-The bank, its policies and 97 customer scenarios come from the banking domain of the [τ²-bench](https://github.com/sierra-research/tau2-bench), Sierra Research's benchmark for customer-service agents. Each scenario has a known correct outcome, which is what makes the agent measurable.
+The bank, its policies and 97 customer scenarios come from the banking domain of [τ²-bench](https://github.com/sierra-research/tau2-bench), Sierra Research's benchmark for customer-service agents. Each scenario has a known correct outcome, which is what makes the agent measurable.
 
 ## How it works
 

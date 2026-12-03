@@ -1,11 +1,12 @@
-"""Start the project's own Ollama server with the settings chosen in step 0.
+"""Start an Ollama server for this project, tuned for small GPUs.
 
-Settings (docs/measurements/step0-machine.md): flash attention on, 8-bit KV cache.
-Runs on port 11435 so it never clashes with, or changes, a machine-wide Ollama on 11434.
-Models are shared with the installed Ollama (same models folder), so nothing is downloaded twice.
+Settings: flash attention on and an 8-bit KV cache, which roughly halves the
+memory a long context needs, so more of the model stays on the GPU. Runs on
+port 11435, leaving any machine-wide Ollama on 11434 untouched; models are
+shared with the installed Ollama.
 
-Usage:  python scripts/serve_ollama.py          # runs in the foreground; Ctrl+C stops it
-Then point code at OLLAMA_URL=http://127.0.0.1:11435 (the project default).
+Usage:  python scripts/serve_ollama.py          # foreground; Ctrl+C stops it
+Then point the model backend at OLLAMA_URL=http://127.0.0.1:11435.
 """
 
 from __future__ import annotations

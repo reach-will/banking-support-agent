@@ -1,7 +1,7 @@
-"""Conformance test: my tool layer reaches tau2's expected end states.
+"""Conformance test: this project's tool layer reaches tau2's expected end states.
 
 For every task: start from the task's starting database, run the task's correct
-calls through my environment (ported tools on SQLite), and compare the final
+calls through this project's environment (ported tools on SQLite), and compare the final
 database with the saved expected state, row by row. A second test compares each
 call's output text with tau2's, which the grade does not use but the agent sees.
 """

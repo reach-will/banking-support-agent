@@ -2,9 +2,28 @@
 
 [![tests](https://github.com/reach-will/banking-support-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/reach-will/banking-support-agent/actions/workflows/tests.yml)
 
-A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent finds the relevant policy in the bank's knowledge base and carries out what the customer needs, such as filing a dispute, ordering a replacement card or logging an identity check, through the bank's account tools.
+A customer-support agent for a retail bank. Customers ask about accounts, cards and disputes; the agent looks up the bank's internal policy, follows it, and carries out the request through the bank's account tools.
 
-The bank, its policies and 97 customer scenarios come from the banking domain of [τ²-bench](https://github.com/sierra-research/tau2-bench), Sierra Research's benchmark for customer-service agents. Each scenario has a known correct outcome, which is what makes the agent measurable.
+**Status: in progress.** The bank environment, the ground truth for grading and the knowledge-base search are built and tested. The agent loop is next.
+
+## The task
+
+The bank, Rho-Bank, comes from the banking domain of [τ²-bench](https://github.com/sierra-research/tau2-bench), Sierra Research's benchmark for customer-service agents. It has 698 internal policy documents, a database of customers, accounts, cards and transactions, and 97 scenarios. In each scenario a language model plays a customer with a script and a goal, and the scenario has one correct outcome.
+
+One scenario, shortened:
+
+> **Customer:** "My credit card balance seems higher than it should be. Can you show me my recent transactions?"
+>
+> She doesn't recognise two charges, from "Electronics Express Miami" and "GamerZone LA", and wants the card replaced, shipped to her work address rather than her home.
+
+To get it right, the agent has to:
+
+1. **Verify her identity** and log the check; the policy requires it before ordering.
+2. **Find the right policy.** Searching the knowledge base leads to *How to Order a Replacement Credit Card (Internal)*: record one reason (`fraud_suspected`), confirm the shipping address, and for fraud strongly recommend expedited shipping.
+3. **Unlock a hidden tool.** The same document names the tool to use, `order_replacement_credit_card_7291`. It isn't in the agent's tool list; the agent only learns it exists by reading the policy, and must unlock it before calling it.
+4. **Act on the details:** order the replacement for her Silver card, reason `fraud_suspected`, shipped expedited to her work address.
+
+The scenario is graded on the bank's database afterwards: it must contain exactly the expected identity check, replacement order and closed old card. Shipping to her home address, or skipping the expedited shipping she accepted, fails it.
 
 ## How it works
 
@@ -13,36 +32,22 @@ customer ──► agent loop ──► knowledge-base search ──► 698 poli
                  │            (BM25 + embeddings, fused with RRF)
                  │
                  └────────► account tools ──► bank database (SQLite)
-                              many are hidden and must be discovered
-                              in the knowledge base first
+                              many hidden until the policy names them
 ```
 
-- **Knowledge-base search.** Hybrid retrieval: BM25 keyword search (SQLite FTS5) and dense vector search (sentence-transformers embeddings), combined with reciprocal rank fusion. Results: [docs/results/retrieval.md](docs/results/retrieval.md).
-- **Account tools.** 68 tools that read and change customer records: 58 for the agent, 10 for the customer. 44 of the agent's tools are not offered up front: the policy documents name them, and the agent has to unlock one before using it, much as a new employee learns which internal system handles which case.
-- **Bank database.** SQLite, one JSON record per row; each tool call runs in its own transaction.
-- **Models.** The agent loop (in progress) talks to models through one interface, so local models (via Ollama) and hosted APIs are interchangeable.
+- **Knowledge-base search.** Hybrid retrieval: BM25 keyword search (SQLite FTS5) and dense vector search (sentence-transformers embeddings), combined with reciprocal rank fusion. Compared against reranking and each method alone in [docs/results/retrieval.md](docs/results/retrieval.md).
+- **Account tools.** 68 tools that read and change customer records: 58 for the agent, 10 for the customer (for example, reading the last four digits of their own card). 44 of the agent's tools are hidden until unlocked, as in the example.
+- **Models.** The agent loop talks to models through one interface, so local models (via Ollama) and hosted APIs are interchangeable and can be compared on the same scenarios.
 
 ## How it's evaluated
 
-- **Did the customer get the right outcome?** For 87 scenarios, the bank's database after the conversation is compared row by row with the database the scenario's correct actions produce. 9 scenarios check the agent's actions instead (handing off to a human, using the right hidden tool), and 1 adds an LLM-judged statement.
-- **Can that grade be trusted?** A conformance test replays every scenario's correct actions through this project's tools and checks they produce exactly the expected database, confirmed against τ²-bench's own state hashes. It runs in CI. Details: [docs/evaluation.md](docs/evaluation.md).
-- **Does a change help?** Comparisons are paired (same scenarios before and after) and reported with bootstrap confidence intervals.
+- **Ground truth.** 87 scenarios are graded on the final database, compared row by row with the expected one. 9 are graded on the agent's actions (for example, handing off to a human with the right reason), and 1 adds an LLM-judged statement.
+- **Trusting the grade.** A conformance test runs every scenario's correct actions through this project's tools and checks they produce exactly the expected database, confirmed against τ²-bench's own state hashes. It runs in CI; see [docs/evaluation.md](docs/evaluation.md).
+- **Comparing changes.** Every comparison is paired (same scenarios before and after) and reported with bootstrap confidence intervals, as in the retrieval results.
 
 ## Built on τ²-bench
 
-[τ²-bench](https://github.com/sierra-research/tau2-bench) is an open benchmark from Sierra Research for conversational agents that use tools. In each scenario a language model plays the customer, the agent under test talks to it and calls tools, and the scenario is graded on the outcome, mainly the state of the database at the end. Its `banking_knowledge` domain adds a bank with a policy knowledge base that the agent has to search to know what to do.
-
-This project builds on that domain's data with its own agent and evaluation harness. It does not install or import τ²-bench.
-
-| | Where it comes from |
-|---|---|
-| Policy documents, starting database, 97 scenarios | τ²-bench, copied unchanged ([data/README.md](data/README.md)) |
-| Account tools' business logic | τ²-bench, ported file by file with credit ([`tau2_port/`](src/bankagent/tau2_port/)) |
-| Expected end state of each scenario | Generated once by running the scenario's correct calls through τ²-bench itself |
-| Storage, tool runtime, knowledge-base search, retrieval eval, conformance test | This project |
-| Agent loop, model interface, simulated customer, scoring | This project (in progress) |
-
-Scores use the same scenarios and the same database-based grading as τ²-bench, so they are measured in the same terms. They are not official τ²-bench results: the agent's prompts, the simulated customer and the search setup are this project's own, and the conformance test is what shows the tools and grading match.
+The policy documents, database and scenarios are copied from τ²-bench unchanged, and the account tools' business logic is ported from it, credited file by file in [`tau2_port/`](src/bankagent/tau2_port/) (MIT licence). Each scenario's expected end state was produced once by running its correct actions through τ²-bench itself. Everything else, from storage and search to the agent and its evaluation, is this project's own; τ²-bench is not installed or imported. Scores use the same scenarios and grading but are not official τ²-bench results, since the agent's prompts and the simulated customer are this project's. Details: [data/README.md](data/README.md) and [design decision 0001](docs/adr/0001-foundation-and-data.md).
 
 ## Status
 
@@ -59,16 +64,17 @@ Requires Python 3.12+.
 
 ```bash
 python -m venv .venv
-.venv/Scripts/pip install -e ".[dev]"        # macOS/Linux: .venv/bin/pip
-.venv/Scripts/python -m pytest               # conformance and retrieval tests
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest                             # conformance and retrieval tests
 ```
 
-Retrieval eval (dense search needs the `retrieval` extra; CPU PyTorch is enough):
+To run the retrieval eval, install the `retrieval` extra. CPU PyTorch is enough, and much smaller:
 
 ```bash
-.venv/Scripts/pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv/Scripts/pip install -e ".[retrieval]"
-.venv/Scripts/python -m bankagent.retrieval.evaluate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[retrieval]"
+python -m bankagent.retrieval.evaluate
 ```
 
 ## Project layout
@@ -81,7 +87,7 @@ src/bankagent/
   retrieval/        BM25, dense, hybrid, reranking, retrieval eval
   tau2_port/        the bank's tool logic, ported from τ²-bench
 tests/              conformance and retrieval tests
-data/               the bank's data and expected end states (see data/README.md)
+data/               the bank's data and expected end states
 docs/               evaluation, results, design decisions
 ```
 
@@ -90,7 +96,3 @@ docs/               evaluation, results, design decisions
 - [0001: Data and tools from τ²-bench](docs/adr/0001-foundation-and-data.md)
 - [0002: Model-agnostic stack](docs/adr/0002-model-agnostic-stack.md)
 - [0003: SQLite with one JSON record per row](docs/adr/0003-sqlite-json-records.md)
-
-## Credits
-
-The bank's data, scenarios and tool logic come from [τ²-bench](https://github.com/sierra-research/tau2-bench) by Sierra Research (MIT licence). The tool logic is ported in `src/bankagent/tau2_port/`, each file naming its source; [data/README.md](data/README.md) covers the data.

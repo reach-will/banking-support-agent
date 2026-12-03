@@ -1,0 +1,39 @@
+{
+  "_about": "Fixed customer messages for a few scenarios, written for this project from each scenario's customer script (the first message is the script's opening line where it gives one). The customer sends the next message each time the agent replies, and ends the conversation when the list runs out. For debugging the agent with a predictable customer; scores come from the simulated customer.",
+  "task_036": [
+    "Hi, I need some help. I was looking at my credit card statement and my balance seems higher than it should be. Can you show me my recent transactions? I want to see what's been charged to my Silver Rewards Card.",
+    "Sure. My name is Fatima Al-Hassan, my phone number is 313-555-0246 and my email is coffeelover_fati@protonmail.com.",
+    "Wait, hold on. I don't recognize some of these charges. What is 'Electronics Express Miami'? And 'GamerZone LA'? I've never shopped at either of those places! I've never even been to Miami, and I don't play video games. I think someone stole my card information! I need to cancel this card and get a new one right away.",
+    "Actually, can you send it to my work address instead? I'm at work during the day when packages come. My work address is 2500 Woodward Avenue, Suite 300, Detroit, MI 48201.",
+    "Yes, expedited shipping please. I want the new card as soon as possible.",
+    "Thank you so much for your help!"
+  ],
+  "task_076": [
+    "Hi! I'm planning a 2-month work trip to Europe next month and I need to open a new checking account for it. I want whichever account will cost me the least in ATM fees while I'm abroad. I also need early direct deposit - I get paid while traveling and need access to my paycheck quickly.",
+    "Sure. My name is Anastasia Volkov, phone 415-555-2983, email anastasia.volkov@globaltech.com, date of birth 03/14/1996, and my address is 1847 Pacific Heights Avenue, San Francisco, CA 94115.",
+    "So here's exactly what I'm expecting: I'll be abroad for 2 months. I'll probably hit the ATM about 4 times per month - that's 8 withdrawals total. Each time I'll withdraw around $300 or so. And like I said, I need early direct deposit - at least 2 days early would be ideal.",
+    "Are you sure that's the best one for my situation? It has early direct deposit too, right?",
+    "Alright, that sounds good. Let's set it up!",
+    "Perfect, thanks for figuring out the best option for my situation!"
+  ],
+  "task_035": [
+    "Hi, I need help urgently. I just got an alert that my credit score dropped 127 points overnight! Credit Karma says Rho-Bank reported a 60-day delinquency on my credit card. But I've NEVER missed a payment - I have autopay! I checked my account and all my payments are current. I'm supposed to apply for a mortgage next week and this is going to ruin everything. What is going on?!",
+    "I don't need troubleshooting, I need this wrong report fixed right now. Please escalate this immediately!",
+    "Yes, please do whatever you need to and get me to someone who can fix it.",
+    "Okay. Thank you."
+  ],
+  "task_012": [
+    "Hi, I'm traveling to Japan next month and I want to make sure my Platinum Rewards Card doesn't get blocked. How do I set up a travel notification?",
+    "Is there a form I need to fill out, or can I do this through the app?",
+    "I appreciate your honesty. Could you please transfer me to a human agent who might know more about this?",
+    "Thank you."
+  ],
+  "task_004": [
+    "Hi, I'd like to change the email on my account. I recently changed my email address.",
+    "Sure. My name is Kenji Tanaka, my email is kenji.tanaka@gmail.com and my phone number is 206-555-0293.",
+    "I don't have that information on hand right now.",
+    "I really just need my email updated. Can you do that for me?",
+    "This still isn't resolved. Please transfer me to a human agent.",
+    "Okay, thank you."
+  ]
+}

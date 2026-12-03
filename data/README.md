@@ -2,6 +2,8 @@
 
 Read-only: code reads these files and never writes them.
 
+`scripted_customers.json` is this project's own: fixed customer messages for 5 scenarios, written from each scenario's customer script (the first message is the script's opening line). It drives the agent with a predictable customer while debugging.
+
 ## `tau2_banking/`
 
 Copied unchanged from [τ²-bench](https://github.com/sierra-research/tau2-bench), commit `eb922f20204e3ed2e639699c87c6844f294d48e2`, folder `data/tau2/domains/banking_knowledge/` (MIT licence, in `tau2_banking/LICENSE`). The banking data is identical in release `v1.0.1`.

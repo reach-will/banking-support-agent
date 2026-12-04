@@ -8,6 +8,10 @@ call_discoverable_agent_tool, as in tau2.
 Each call is also checked against its schema before it runs (wrong tool name,
 missing or unexpected argument, wrong type, value outside the allowed list); the
 call still runs, so the agent sees the bank's own error, as it would in tau2.
+
+With guardrail=True, the identity guardrail (bankagent.guardrails) decides before
+each call whether it may run; a refused call returns the reason to the model as an
+error instead of running.
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ from typing import Any
 
 from bankagent.environment import BankEnvironment
 from bankagent.grading import DISCOVERABLE_CALL, Call
+from bankagent.guardrails import IdentityGuardrail
 from bankagent.models import ChatModel, Reply
 from bankagent.retrieval import Retriever
 from bankagent.retrieval.corpus import Document
@@ -73,6 +78,7 @@ class TurnLog:
     calls: list[Call] = field(default_factory=list)
     call_problems: list[dict[str, Any]] = field(default_factory=list)
     searches: list[dict[str, Any]] = field(default_factory=list)
+    refusals: list[dict[str, Any]] = field(default_factory=list)
 
 
 class Agent:
@@ -85,6 +91,7 @@ class Agent:
         *,
         top_k: int = 5,
         max_calls_per_turn: int = 30,
+        guardrail: bool = False,
     ) -> None:
         self.model = model
         self.env = env
@@ -102,6 +109,7 @@ class Agent:
         } | {n for n, f in toolkit.get_discoverable_tools().items() if toolkit.tool_type(n) == ToolType.WRITE}
         self.system = system_prompt()
         self.documents_shown: set[str] = set()
+        self.guardrail = IdentityGuardrail(env.bank.dump, self.write_tools) if guardrail else None
 
     def search(self, query: str) -> tuple[str, list[str]]:
         hits = self.retriever.search(query, self.top_k)
@@ -132,11 +140,15 @@ class Agent:
                         problems.append("hidden-tool arguments are not a JSON object")
         return problems
 
-    def run_tool(self, name: str, arguments: dict[str, Any], log: TurnLog) -> Call:
+    def run_tool(self, name: str, arguments: dict[str, Any], log: TurnLog, customer_texts: list[str] = ()) -> Call:
         problems = self.check_call(name, arguments)
         if problems:
             log.call_problems.append({"name": name, "arguments": arguments, "problems": problems})
-        if name == SEARCH_TOOL:
+        refusal = self.guardrail.check(name, arguments, list(customer_texts)) if self.guardrail else None
+        if refusal:
+            log.refusals.append({"name": name, "arguments": arguments, "reason": refusal})
+            call = Call("assistant", name, arguments, f"Error: refused by the identity check: {refusal}", error=True)
+        elif name == SEARCH_TOOL:
             if problems:
                 call = Call("assistant", name, arguments, "Error: " + "; ".join(problems), error=True)
             else:
@@ -146,6 +158,8 @@ class Agent:
         else:
             result = self.env.call("assistant", name, arguments)
             call = Call("assistant", name, arguments, result.content, result.error)
+            if self.guardrail:
+                self.guardrail.record(name, arguments, not call.error)
         log.calls.append(call)
         return call
 
@@ -157,6 +171,7 @@ class Agent:
         """
         log = TurnLog()
         tools = list(self.schemas.values())
+        customer_texts = [m["content"] for m in history if m["role"] == "user" and m.get("content")]
         for _ in range(self.max_calls_per_turn):
             reply: Reply = self.model.chat([{"role": "system", "content": self.system}, *history], tools)
             log.model_calls.append({
@@ -171,6 +186,6 @@ class Agent:
                 return reply.content, log
             history.append({"role": "assistant", "content": reply.content, "tool_calls": reply.tool_calls})
             for tc in reply.tool_calls:
-                call = self.run_tool(tc.name, tc.arguments, log)
+                call = self.run_tool(tc.name, tc.arguments, log, customer_texts)
                 history.append({"role": "tool", "tool_call_id": tc.id, "name": tc.name, "content": call.output})
         return None, log

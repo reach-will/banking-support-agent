@@ -15,6 +15,7 @@ from bankagent.agent import Agent
 from bankagent.data import base_notes, load_task, read_log_allowlist, task_start_state
 from bankagent.environment import BankEnvironment
 from bankagent.grading import checklist, grade
+from bankagent.guardrails import rule_breaks
 from bankagent.models import ChatModel
 from bankagent.retrieval import Retriever
 from bankagent.retrieval.corpus import Document
@@ -53,17 +54,19 @@ def run_conversation(
     *,
     top_k: int = 5,
     limits: RunLimits = RunLimits(),
+    guardrail: bool = False,
 ) -> dict[str, Any]:
     task = load_task(task_id)
-    bank = Bank.from_state(task_start_state(task), base_notes())
+    start = task_start_state(task)
+    bank = Bank.from_state(start, base_notes())
     env = BankEnvironment(bank, read_log_allowlist(task))
-    agent = Agent(model, env, retriever, documents, top_k=top_k)
+    agent = Agent(model, env, retriever, documents, top_k=top_k, guardrail=guardrail)
 
     history: list[dict] = [{"role": "assistant", "content": GREETING}]
     transcript: list[dict[str, Any]] = [{"role": "agent", "text": GREETING}]
-    calls, problems, searches, model_calls = [], [], [], []
+    calls, problems, searches, model_calls, refusals = [], [], [], [], []
     agent_text, termination = GREETING, "max_agent_turns"
-    start = time.perf_counter()
+    started = time.perf_counter()
 
     for _ in range(limits.max_agent_turns):
         message = customer.reply(agent_text)
@@ -76,6 +79,7 @@ def run_conversation(
         calls += log.calls
         problems += log.call_problems
         searches += log.searches
+        refusals += log.refusals
         model_calls += log.model_calls
         for c in log.calls:
             transcript.append({"role": "tool", "name": c.name, "arguments": c.arguments,
@@ -97,12 +101,15 @@ def run_conversation(
         "task_id": task_id,
         "model": model.describe(),
         "top_k": top_k,
+        "guardrail": guardrail,
         "termination": termination,
         "passed": result.passed,
         "grade": asdict(result),
         "checklist": checks,
         "progress": round(sum(c["ok"] for c in checks) / len(checks), 3) if checks else None,
         "call_problems": problems,
+        "refusals": refusals,
+        "rule_breaks": rule_breaks(start, transcript, agent.write_tools),
         "searches": searches,
         "documents_shown": sorted(agent.documents_shown),
         "usage": {
@@ -111,7 +118,7 @@ def run_conversation(
             "output_tokens": sum(m["output_tokens"] for m in model_calls),
             "max_input_tokens": max((m["input_tokens"] for m in model_calls), default=0),
             "model_seconds": round(sum(m["seconds"] for m in model_calls), 1),
-            "wall_seconds": round(time.perf_counter() - start, 1),
+            "wall_seconds": round(time.perf_counter() - started, 1),
         },
         "transcript": transcript,
     }

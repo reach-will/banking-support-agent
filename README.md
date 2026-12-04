@@ -59,7 +59,8 @@ The policy documents, database and scenarios are copied from τ²-bench unchange
 - [x] Grading plus a diagnostic checklist and rule-based tool-call checks; scripted customer for 5 scenarios
 - [ ] Simulated customer and end-to-end scoring
 - [ ] Tracing (OpenTelemetry)
-- [ ] Guardrails and human handoff
+- [x] Identity guardrail: no change to a customer's data until they have given 2 of their details ([0004](docs/adr/0004-identity-guardrail.md))
+- [ ] Human handoff with the right reason
 
 ## Getting started
 
@@ -111,3 +112,4 @@ docs/               evaluation, results, design decisions
 - [0001: Data and tools from τ²-bench](docs/adr/0001-foundation-and-data.md)
 - [0002: Model-agnostic stack](docs/adr/0002-model-agnostic-stack.md)
 - [0003: SQLite with one JSON record per row](docs/adr/0003-sqlite-json-records.md)
+- [0004: Identity checks enforced in code](docs/adr/0004-identity-guardrail.md)

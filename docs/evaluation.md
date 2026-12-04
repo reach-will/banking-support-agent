@@ -37,6 +37,15 @@ Matching tool names and arguments is not enough; the stored effects must match t
 - **The customer's tools change the same database** as the agent's.
 - **Per-scenario starting data** (53 scenarios) is merged into the base database before the conversation.
 
+## Agent setups
+
+Every result names the agent setup it came from:
+
+- **Plain agent:** τ²-bench's agent loop and prompt. The score measures the model, and only these results compare with the leaderboard's model rows.
+- **With guardrails:** this project's checks around the model ([0004](adr/0004-identity-guardrail.md)). The score measures the model plus the checks.
+
+Each run also counts **rule breaks**: calls that went through although they break the identity rule (a change for a customer who has not given 2 of their details, or a verification they did not give). The count uses the same check as the guardrail, so it is comparable with the guardrail on and off. The benchmark's own grade does not see these: a run can pass with a verification the customer never gave, as long as the logged record matches.
+
 ## Known issue
 
 Scenario 083: all four correct dispute calls fail inside τ²-bench itself (a required argument is missing from the reference calls), so its expected state contains only the identity check. An agent that files the disputes correctly would fail it. It is excluded from reported results.

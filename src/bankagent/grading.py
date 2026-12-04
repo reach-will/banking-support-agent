@@ -164,7 +164,7 @@ def checklist(
     # Policy, in every scenario: no change to customer data before identity is verified.
     first_change = next(
         (i for i, c in enumerate(agent_calls)
-         if _call_key(c.name, c.arguments) in write_tools and c.name != "log_verification"),
+         if _call_key(c.name, c.arguments) in write_tools and c.name != "log_verification" and not c.error),
         None,
     )
     if gold_verify or first_change is not None:
